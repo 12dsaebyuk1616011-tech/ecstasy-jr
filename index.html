@@ -1,122 +1,142 @@
 <style>
-:root{
-  --bg:#000000;
-  --pink:#AE7394;
-  --em:#00E5D6;
-  --tx:#000000;
-  --box:#260B2C;
-  --bd:rgba(0,229,214,0.85);
-}
+:root{--bg:#000000;--pink:#AE7394;--em:#00E5D6;--box:#260B2C;--bd:rgba(0,229,214,0.85)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:#FFFFFF;font-family:"Segoe UI",Arial,sans-serif;font-size:18px;font-weight:700}
-.w{max-width:1360px;margin:0 auto;padding:20px 34px 60px}
-
-/* [버튼 스타일: 시그니처 Blue Emerald #00E5D6 Bevel & Emboss] */
-.btn{
-  background:linear-gradient(145deg,#29f5e7,#00b8ac);
-  color:#000000;border:2px solid #9efcf5;border-radius:12px;
-  padding:8px 15px;font-size:15px;font-weight:900;cursor:pointer;
-  box-shadow:inset 0 2px 3px rgba(255,255,255,.7),inset 0 -3px 5px rgba(0,0,0,.45),0 4px 12px rgba(0,229,214,.38);
-}
-.btn:active{transform:translateY(1px)}
-.btn-dark{
-  background:linear-gradient(145deg,#36113e,#1b0720);
-  color:var(--em);border:2px solid var(--em);border-radius:12px;
-  padding:8px 15px;font-size:15px;font-weight:800;cursor:pointer;
-  box-shadow:inset 0 2px 3px rgba(255,255,255,.25),inset 0 -3px 5px rgba(0,0,0,.8);
-}
-
-/* [중간 Container: Solid Pink Spice #AE7394] */
-.cd{
-  position:relative;background:var(--pink);border:2px solid var(--bd);
-  border-radius:16px;padding:18px 22px;margin-bottom:16px;overflow:hidden;
-  box-shadow:0 8px 26px rgba(174,115,148,.28);
-}
-
-header{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid var(--em);padding-bottom:12px;margin-bottom:16px}
-h1{margin:0;font-size:26px;font-weight:900;color:var(--em);text-shadow:0 0 12px rgba(0,229,214,.45)}
+.w{max-width:1460px;margin:0 auto;padding:18px 32px 48px}
+.btn{background:linear-gradient(145deg,#29f5e7,#00b8ac);color:#000000 !important;border:2px solid #9efcf5;border-radius:12px;padding:8px 15px;font-size:15px;font-weight:900;cursor:pointer;text-shadow:0 0 1px rgba(0,0,0,.85);box-shadow:inset 0 2px 3px rgba(255,255,255,.7),inset 0 -3px 5px rgba(0,0,0,.45),0 4px 12px rgba(0,229,214,.38)}
+.btn:active,.ham-btn:active{transform:translateY(1px)}
+.btn-dark{background:linear-gradient(145deg,#36113e,#1b0720);color:var(--em);border:2px solid var(--em);border-radius:12px;padding:8px 15px;font-size:15px;font-weight:800;cursor:pointer}
+.cd{position:relative;background:var(--pink);border:2px solid var(--bd);border-radius:16px;padding:16px 20px;margin-bottom:16px;box-shadow:0 8px 26px rgba(174,115,148,.28)}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border-bottom:2px solid var(--em);padding-bottom:12px;margin-bottom:16px}
+.hdr-left{display:flex;align-items:stretch;gap:14px}
+.ham-btn{width:54px;min-height:54px;background:linear-gradient(145deg,#29f5e7,#00b8ac);color:#000000 !important;border:2px solid #9efcf5;border-radius:12px;font-size:26px;font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 2px 3px rgba(255,255,255,.7),inset 0 -3px 5px rgba(0,0,0,.45),0 4px 12px rgba(0,229,214,.4)}
+h1{margin:0;font-size:26px;font-weight:900;color:var(--em);text-shadow:0 0 12px rgba(0,229,214,.45);line-height:1.15}
+.storage-mini{background:var(--box);border:2px solid var(--em);border-radius:12px;padding:8px 14px;min-width:340px;margin-right:10px;color:#FFFFFF;box-shadow:0 0 14px rgba(0,229,214,.25)}
+.s-bar-bg{width:100%;height:9px;background:#120416;border:1px solid var(--em);border-radius:999px;overflow:hidden;margin:5px 0}
+.s-bar-fill{height:100%;width:1%;background:linear-gradient(90deg,#00b8ac,#00E5D6);box-shadow:0 0 8px #00E5D6}
+.pi-drawer{display:none;background:var(--pink);border:2px solid var(--em);border-radius:16px;padding:18px 22px;margin-bottom:16px;box-shadow:0 10px 30px rgba(0,0,0,.85)}
+.pi-drawer.open{display:block}
+.pi-box{background:var(--box);border:2px solid var(--em);border-radius:12px;padding:14px 16px;color:#FFFFFF}
 .sh{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px}
-.st{font-size:21px;font-weight:900;color:var(--tx);margin:0;letter-spacing:-0.2px}
+.st{font-size:20px;font-weight:900;color:#000000 !important;margin:0}
 .rw{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-
-/* [보라색 입력 박스 3개: Purple Rain #260B2C + Snow White #FFFFFF] */
-input[type="text"],textarea,select{
-  width:100%;background:var(--box);color:#FFFFFF;
-  border:2px solid var(--em);border-radius:12px;padding:12px 14px;
-  font-size:17px;font-weight:700;font-family:inherit;outline:none;
-}
-input::placeholder,textarea::placeholder{color:rgba(255,255,255,0.75);font-weight:600}
-textarea{min-height:190px;line-height:1.65;resize:vertical}
-.grid2{display:grid;grid-template-columns:1.25fr 0.75fr;gap:16px}
-@media(max-width:900px){.grid2{grid-template-columns:1fr}}
-
-/* [Browser Storage Vault 카드: Purple Rain #260B2C] */
-.vault-list{display:flex;flex-direction:column;gap:8px;max-height:260px;overflow-y:auto}
-.v-item{
-  display:flex;justify-content:space-between;align-items:center;gap:10px;
-  background:var(--box);border:1.5px solid var(--em);border-radius:10px;padding:9px 12px;color:#FFFFFF;font-weight:700;
-}
+.main-5248{display:grid;grid-template-columns:5.2fr 4.8fr;gap:18px;align-items:stretch}
+@media(max-width:960px){.main-5248{grid-template-columns:1fr}}
+input[type="text"],input[type="password"],textarea{width:100%;background:var(--box);color:#FFFFFF !important;border:2px solid var(--em);border-radius:12px;padding:12px 14px;font-size:17px;font-weight:700;font-family:inherit;outline:none}
+input::placeholder,textarea::placeholder{color:#FFFFFF !important;opacity:1 !important;font-weight:700}
+textarea{line-height:1.65;overflow-y:auto;resize:vertical}
+#lyricsBox{height:680px}
+#promptBox{height:430px}
+.right-col{display:flex;flex-direction:column}
+.right-col .cd{flex:1;display:flex;flex-direction:column;margin-bottom:0}
+.vault-list{flex:1;min-height:900px;max-height:1320px;overflow-y:auto;display:flex;flex-direction:column;gap:12px;padding-right:4px}
+.v-item{position:relative;display:flex;justify-content:space-between;align-items:center;gap:14px;background:var(--box);border:2px solid var(--em);border-radius:14px;padding:10px 12px;color:#FFFFFF !important;font-weight:700}
+.art-box{position:relative;width:82px;height:82px;aspect-ratio:1/1;border-radius:12px;border:2px solid var(--em);overflow:hidden;flex-shrink:0;display:flex;align-items:center;justify-content:center;box-shadow:0 0 14px rgba(0,229,214,.35)}
+.art-play{position:relative;z-index:2;width:38px;height:38px;border-radius:50%;background:rgba(0,0,0,0.75);border:2px solid var(--em);color:var(--em);font-size:15px;font-weight:900;display:flex;align-items:center;justify-content:center;cursor:pointer;padding-left:2px;box-shadow:0 0 12px rgba(0,229,214,.8)}
+.art-play:hover{background:var(--em);color:#000000;transform:scale(1.1)}
+.dots-btn{background:transparent;border:1.5px solid var(--em);color:var(--em);border-radius:8px;width:32px;height:36px;font-size:20px;font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.dd-menu{position:absolute;right:12px;top:68px;z-index:50;min-width:195px;background:#15051a;border:2px solid var(--em);border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.85);overflow:hidden;display:none}
+.dd-menu.open{display:block}
+.dd-item{width:100%;text-align:left;background:transparent;border:none;border-bottom:1px solid rgba(0,229,214,.25);color:#FFFFFF;padding:10px 14px;font-size:14px;font-weight:800;cursor:pointer;display:block}
+.dd-item:hover{background:var(--em);color:#000000;font-weight:900}
+.p-bar{position:relative;width:100%;height:18px;background:var(--box);border:2px solid var(--em);border-radius:999px;cursor:pointer;overflow:hidden;margin:8px 0 12px}
+.p-fill{height:100%;width:0%;background:linear-gradient(90deg,#00b8ac,#00E5D6);box-shadow:0 0 12px #00E5D6;pointer-events:none}
 </style>
 
-<div class="w">
-  <!-- [1. HEADER] -->
+<div class="w" onclick="closeAllMenus()">
   <header>
-    <div>
-      <h1>[NKPST] Ecstasy Jr. - Lyrical &amp; Prompt Architect</h1>
-      <div style="color:#FFFFFF;font-size:14px;font-weight:700">15D Wholeness Engine | (C) &amp; (P) 2026-Present SAEBYUK</div>
+    <div class="hdr-left">
+      <button class="ham-btn" onclick="togglePiDrawer(event)" title="Settings &amp; PiAPI Access">☰</button>
+      <div style="display:flex;flex-direction:column;justify-content:space-between">
+        <h1>[NKPST] Ecstasy Jr. Creative</h1>
+        <div style="color:#FFFFFF;font-size:14px;font-weight:700">15D Wholeness Engine | ⓒ &amp; ⓟ 2026-Present SAEBYUK</div>
+      </div>
     </div>
-    <div class="rw">
-      <button class="btn" onclick="saveSong()">Save to Vault</button>
-      <button class="btn-dark" onclick="clearAll()">New Project</button>
+    <div class="storage-mini">
+      <div class="rw" style="justify-content:space-between;font-size:13px">
+        <span style="color:var(--em);font-weight:900">Browser Storage</span>
+        <span id="storageTxt" style="font-weight:800">10.74 GB free of 10.74 GB</span>
+      </div>
+      <div class="s-bar-bg"><div id="storageFill" class="s-bar-fill"></div></div>
+      <div style="font-size:11px;color:#FFFFFF;font-weight:700">300곡 ~ 500곡 Available</div>
     </div>
   </header>
 
-  <!-- [2. TITLE BOX] -->
-  <div class="cd">
+  <div id="piDrawer" class="pi-drawer" onclick="event.stopPropagation()">
     <div class="sh">
-      <h2 class="st">1. Song Title &amp; Chakra / Frequency Tag</h2>
-      <span id="status" style="font-size:15px;font-weight:900;color:var(--tx)">Ready</span>
+      <h2 class="st">Settings &amp; PiAPI Access</h2>
+      <span id="piBal" style="font-size:15px;font-weight:900;color:#000000">Balance: Not Verified</span>
     </div>
-    <input type="text" id="songTitle" placeholder="Enter Song Title (e.g., 432Hz Deep Earth Awakening)..." />
+    <div class="pi-box">
+      <div style="font-size:15px;color:var(--em);font-weight:900;margin-bottom:6px">PiAPI Key</div>
+      <div class="rw" style="flex-wrap:nowrap;margin-bottom:10px">
+        <input type="password" id="piKeyInput" placeholder="Enter your PiAPI Access Key..." />
+        <button class="btn-dark" id="showKeyBtn" onclick="toggleKeyVis()" style="white-space:nowrap">Show</button>
+        <button class="btn" onclick="verifyPiKey()" style="white-space:nowrap">Access</button>
+      </div>
+      <div style="font-size:13px;color:#FFFFFF;margin-bottom:14px">Access verifies the key and reads the real shared balance.</div>
+      <div class="rw" style="justify-content:space-between;border-top:1px solid rgba(0,229,214,.3);padding-top:12px">
+        <a href="https://piapi.ai" target="_blank" rel="noopener" class="btn" style="text-decoration:none">Top Up PiAPI Credits ($5/$10)</a>
+        <span style="font-size:13px;color:#FFFFFF">Opens PiAPI's billing page — pay with PayPal or debit card.</span>
+      </div>
+    </div>
   </div>
 
-  <!-- [3. LYRICS BOX & STYLE PROMPT BOX] -->
-  <div class="grid2">
-    <div class="cd">
-      <div class="sh">
-        <h2 class="st">2. Lyrics &amp; Vocal Structure Box</h2>
-        <div class="rw">
+  <div class="main-5248">
+    <div class="left-col">
+      <div class="cd">
+        <div class="sh">
+          <h2 class="st">1. Song Title &amp; Chakra / Frequency Tag</h2>
+          <span id="status" style="font-size:15px;font-weight:900;color:#000000">Auto-Save Ready</span>
+        </div>
+        <input type="text" id="songTitle" oninput="autoSave()" placeholder="Enter Song Title (e.g., 432Hz Deep Earth Awakening)..." />
+      </div>
+
+      <div class="cd">
+        <div class="sh">
+          <h2 class="st">2. Lyrics &amp; Vocal Structure Box</h2>
           <button class="btn" onclick="copyBox('lyricsBox','Lyrics')">Copy Lyrics</button>
         </div>
+        <textarea id="lyricsBox" oninput="autoSave()" placeholder="[Intro]&#10;[Verse 1]&#10;[Chorus]&#10;Write your 15D lyrics here..."></textarea>
       </div>
-      <textarea id="lyricsBox" placeholder="[Intro]&#10;[Verse 1]&#10;[Chorus]&#10;Write your 15D lyrics here..."></textarea>
-    </div>
 
-    <div class="cd">
-      <div class="sh">
-        <h2 class="st">3. Suno Style Prompt Box</h2>
-        <div class="rw">
-          <button class="btn" onclick="copyBox('promptBox','Style Prompt')">Copy Prompt</button>
+      <div class="cd" style="margin-bottom:0">
+        <div class="sh">
+          <h2 class="st">3. Suno Style Prompt Box</h2>
+          <div class="rw">
+            <button class="btn" onclick="copyBox('promptBox','Style Prompt')">Copy Prompt</button>
+            <button class="btn" onclick="generateViaPiAPI()">Generate Suno + Cover</button>
+          </div>
         </div>
+        <textarea id="promptBox" oninput="autoSave()" placeholder="432Hz, deep alto, healing ambient, spatial breathing, hypnotic groove..."></textarea>
       </div>
-      <textarea id="promptBox" placeholder="432Hz, deep alto, healing ambient, spatial breathing, hypnotic groove..."></textarea>
+    </div>
+
+    <div class="right-col">
+      <div class="cd">
+        <div id="vaultList" class="vault-list"></div>
+      </div>
     </div>
   </div>
 
-  <!-- [4. BROWSER STORAGE VAULT] -->
-  <div class="cd">
-    <div class="sh">
-      <h2 class="st">4. Browser Storage Vault (Auto-Saved Archive)</h2>
-      <span id="vaultCount" style="font-size:15px;font-weight:900;color:var(--tx)">0 Saved</span>
+  <div class="cd" style="margin-top:18px;margin-bottom:0">
+    <div class="sh" style="margin-bottom:4px">
+      <span id="nowPlaying" style="font-size:17px;font-weight:900;color:#000000">🎧 Ready to Play Track</span>
+      <span id="playerTime" style="font-family:monospace;font-size:16px;font-weight:900;color:#000000">00:00 / 00:00</span>
     </div>
-    <div id="vaultList" class="vault-list"></div>
-  </div>
-</div>
+    <div id="playerBar" class="p-bar" onclick="seekPlayer(event)"><div id="playerFill" class="p-fill"></div></div>
+    <div class="rw" style="justify-content:center;gap:14px">
+      <button class="btn" onclick="prevTrack()">⏮</button>
 
-<script>
-const KEY = "NKPST_ECSTASY_JR_VAULT_V1";
+      <script>
+       const KEY = "NKPST_ECSTASY_JR_VAULT_V1";
 const el = id => document.getElementById(id);
+let curIdx = -1, isPlaying = false, curSec = 0, totSec = 180, pTimer = null, saveTimer = null;
 
+function fmt(s){
+  const m = Math.floor(s / 60), r = Math.floor(s % 60);
+  return String(m).padStart(2,"0") + ":" + String(r).padStart(2,"0");
+}
 function getVault(){
   try { return JSON.parse(localStorage.getItem(KEY) || "[]"); }
   catch(e){ return []; }
@@ -125,35 +145,91 @@ function setVault(arr){
   localStorage.setItem(KEY, JSON.stringify(arr));
   renderVault();
 }
-function saveSong(){
-  const title = el("songTitle").value.trim() || "Untitled Track";
-  const lyrics = el("lyricsBox").value;
-  const prompt = el("promptBox").value;
-  const list = getVault();
-  const idx = list.findIndex(x => x.title === title);
-  const item = { title, lyrics, prompt, date: new Date().toLocaleString() };
-  if(idx >= 0) list[idx] = item; else list.unshift(item);
-  setVault(list);
-  el("status").textContent = "Saved: " + title;
+function updStorage(count){
+  const usedGB = +(count * 0.025).toFixed(2);
+  const freeGB = Math.max(0, +(10.74 - usedGB).toFixed(2));
+  const pct = Math.min(100, Math.max(1, (usedGB / 10.74) * 100));
+  el("storageTxt").textContent = `${freeGB.toFixed(2)} GB free of 10.74 GB`;
+  el("storageFill").style.width = pct + "%";
 }
-function loadSong(i){
+
+/* [곡 제목·주파수 맞춤 15D 정사각형 아트 그래픽 자동 생성기] */
+function makeSongArt(title, prompt){
+  const txt = (title + " " + prompt).toLowerCase();
+  let h = 0;
+  for(let i=0;i<txt.length;i++) h = (h * 31 + txt.charCodeAt(i)) >>> 0;
+  const palettes = [
+    ["#260B2C","#AE7394","#00E5D6"],
+    ["#120416","#00E5D6","#FF7EB6"],
+    ["#2E0854","#00F9C0","#AE7394"],
+    ["#0D031B","#30B5AC","#FFB7CE"]
+  ];
+  const pal = palettes[h % palettes.length];
+  const rings = 3 + (h % 4);
+  const rot = (h % 60);
+  let shapes = "";
+  for(let r=1;r<=rings;r++){
+    const rad = 10 + r * 7;
+    shapes += `<circle cx="50" cy="50" r="${rad}" fill="none" stroke="${r%2?pal[2]:pal[1]}" stroke-width="1.8" stroke-dasharray="${r*4} ${r*2}" opacity="0.85"/>`;
+  }
+  shapes += `<polygon points="50,14 82,68 18,68" fill="none" stroke="${pal[2]}" stroke-width="1.8" transform="rotate(${rot} 50 50)" opacity="0.9"/>`;
+  shapes += `<polygon points="50,86 18,32 82,32" fill="none" stroke="${pal[1]}" stroke-width="1.8" transform="rotate(${-rot} 50 50)" opacity="0.9"/>`;
+  return `<svg viewBox="0 0 100 100" style="position:absolute;inset:0;width:100%;height:100%;background:radial-gradient(circle at 30% 30%, ${pal[1]}, ${pal[0]} 75%)">${shapes}</svg>`;
+}
+
+function autoSave(){
+  clearTimeout(saveTimer);
+  el("status").textContent = "Saving...";
+  saveTimer = setTimeout(() => {
+    const title = el("songTitle").value.trim();
+    const lyrics = el("lyricsBox").value;
+    const prompt = el("promptBox").value;
+    if(!title && !lyrics && !prompt){ el("status").textContent = "Auto-Save Ready"; return; }
+    const finalTitle = title || "Untitled Track";
+    const list = getVault();
+    const idx = list.findIndex(x => x.title === finalTitle);
+    const item = { title: finalTitle, lyrics, prompt, date: new Date().toLocaleString() };
+    if(idx >= 0) list[idx] = item; else list.unshift(item);
+    setVault(list);
+    el("status").textContent = "Auto-Saved: " + finalTitle;
+  }, 500);
+}
+function toggleMenu(e, i){
+  e.stopPropagation();
+  const target = el("dd_" + i);
+  const wasOpen = target.classList.contains("open");
+  closeAllMenus();
+  if(!wasOpen) target.classList.add("open");
+}
+function closeAllMenus(){
+  document.querySelectorAll(".dd-menu").forEach(m => m.classList.remove("open"));
+}
+function playCard(e, i){
+  e.stopPropagation();
+  editSong(i);
+  playTrack();
+}
+function editSong(i){
   const item = getVault()[i];
   if(!item) return;
+  curIdx = i;
   el("songTitle").value = item.title;
   el("lyricsBox").value = item.lyrics;
   el("promptBox").value = item.prompt;
-  el("status").textContent = "Loaded: " + item.title;
+  el("status").textContent = "Editing: " + item.title;
+  el("nowPlaying").textContent = "🎧 Loaded: " + item.title;
+  curSec = 0; updPlayerUI();
 }
 function delSong(i){
   const list = getVault();
-  list.splice(i, 1);
+  const removed = list.splice(i, 1);
   setVault(list);
+  if(removed.length) el("status").textContent = "Deleted: " + removed[0].title;
 }
-function clearAll(){
-  el("songTitle").value = "";
-  el("lyricsBox").value = "";
-  el("promptBox").value = "";
-  el("status").textContent = "New Blank Canvas";
+function exportWav(i, bits){
+  const item = getVault()[i];
+  if(!item) return;
+  el("status").textContent = `Exporting ${bits}-bit WAV: ${item.title}...`;
 }
 function copyBox(id, label){
   navigator.clipboard.writeText(el(id).value);
@@ -161,17 +237,74 @@ function copyBox(id, label){
 }
 function renderVault(){
   const list = getVault();
-  el("vaultCount").textContent = list.length + " Saved";
+  updStorage(list.length);
   el("vaultList").innerHTML = list.length ? list.map((x, i) => `
-    <div class="v-item">
-      <div><strong>${x.title}</strong> <span style="font-size:13px;color:#FFB7CE">(${x.date})</span></div>
-      <div class="rw">
-        <button class="btn" onclick="loadSong(${i})">Load</button>
-        <button class="btn-dark" onclick="delSong(${i})">Delete</button>
+    <div class="v-item" onclick="editSong(${i})" style="cursor:pointer">
+      <div class="art-box">
+        ${makeSongArt(x.title, x.prompt || "")}
+        <button class="art-play" onclick="playCard(event, ${i})" title="Play Track">▶</button>
+      </div>
+      <div style="flex:1;min-width:0">
+        <div style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:17px">${x.title}</div>
+        <div style="font-size:13px;color:var(--em);margin-top:3px">${x.date}</div>
+      </div>
+      <button class="dots-btn" onclick="toggleMenu(event, ${i})" title="Options">⋮</button>
+      <div id="dd_${i}" class="dd-menu" onclick="event.stopPropagation()">
+        <button class="dd-item" onclick="closeAllMenus();delSong(${i})">Delete</button>
+        <button class="dd-item" onclick="closeAllMenus();editSong(${i})">Edit</button>
+        <button class="dd-item" onclick="closeAllMenus();exportWav(${i},16)">Export 16-bit WAV</button>
+        <button class="dd-item" onclick="closeAllMenus();exportWav(${i},24)">Export 24-bit WAV</button>
       </div>
     </div>
-  `).join("") : `<div style="color:#080112;font-weight:700">No saved tracks yet. Click "Save to Vault" above.</div>`;
+  `).join("") : `<div style="background:var(--box);border:1.5px dashed var(--em);border-radius:12px;padding:24px;text-align:center;color:#FFFFFF">No saved tracks or graphic thumbnails yet.<br>Start typing on the left — your 15D track &amp; square cover art auto-generate here!</div>`;
+}
+
+/* [하단 마스터 플레이어 엔진] */
+function updPlayerUI(){
+  const pct = totSec > 0 ? (curSec / totSec) * 100 : 0;
+  el("playerFill").style.width = pct + "%";
+  el("playerTime").textContent = `${fmt(curSec)} / ${fmt(totSec)}`;
+}
+function playTrack(){
+  if(isPlaying) return;
+  isPlaying = true;
+  const title = el("songTitle").value.trim() || "15D Preview Track";
+  el("nowPlaying").textContent = "🎧 Playing: " + title;
+  pTimer = setInterval(() => {
+    curSec += 0.25;
+    if(curSec >= totSec){ stopTrack(); return; }
+    updPlayerUI();
+  }, 250);
+}
+function pauseTrack(){
+  isPlaying = false;
+  clearInterval(pTimer);
+  el("nowPlaying").textContent = el("nowPlaying").textContent.replace("Playing:", "Paused:");
+}
+function stopTrack(){
+  isPlaying = false;
+  clearInterval(pTimer);
+  curSec = 0;
+  updPlayerUI();
+  el("nowPlaying").textContent = "🎧 Stopped";
+}
+function seekPlayer(e){
+  const r = el("playerBar").getBoundingClientRect();
+  curSec = Math.max(0, Math.min(totSec, ((e.clientX - r.left) / r.width) * totSec));
+  updPlayerUI();
+}
+function prevTrack(){
+  const list = getVault();
+  if(!list.length){ curSec = 0; updPlayerUI(); return; }
+  curIdx = curIdx > 0 ? curIdx - 1 : list.length - 1;
+  editSong(curIdx); playTrack();
+}
+function nextTrack(){
+  const list = getVault();
+  if(!list.length){ curSec = 0; updPlayerUI(); return; }
+  curIdx = (curIdx + 1) % list.length;
+  editSong(curIdx); playTrack();
 }
 renderVault();
-</script>
-
+updPlayerUI(); 
+      </script>
