@@ -1,0 +1,177 @@
+<style>
+:root{
+  --bg:#000000;
+  --pink:#AE7394;
+  --em:#00E5D6;
+  --tx:#000000;
+  --box:#260B2C;
+  --bd:rgba(0,229,214,0.85);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#FFFFFF;font-family:"Segoe UI",Arial,sans-serif;font-size:18px;font-weight:700}
+.w{max-width:1360px;margin:0 auto;padding:20px 34px 60px}
+
+/* [버튼 스타일: 시그니처 Blue Emerald #00E5D6 Bevel & Emboss] */
+.btn{
+  background:linear-gradient(145deg,#29f5e7,#00b8ac);
+  color:#000000;border:2px solid #9efcf5;border-radius:12px;
+  padding:8px 15px;font-size:15px;font-weight:900;cursor:pointer;
+  box-shadow:inset 0 2px 3px rgba(255,255,255,.7),inset 0 -3px 5px rgba(0,0,0,.45),0 4px 12px rgba(0,229,214,.38);
+}
+.btn:active{transform:translateY(1px)}
+.btn-dark{
+  background:linear-gradient(145deg,#36113e,#1b0720);
+  color:var(--em);border:2px solid var(--em);border-radius:12px;
+  padding:8px 15px;font-size:15px;font-weight:800;cursor:pointer;
+  box-shadow:inset 0 2px 3px rgba(255,255,255,.25),inset 0 -3px 5px rgba(0,0,0,.8);
+}
+
+/* [중간 Container: Solid Pink Spice #AE7394] */
+.cd{
+  position:relative;background:var(--pink);border:2px solid var(--bd);
+  border-radius:16px;padding:18px 22px;margin-bottom:16px;overflow:hidden;
+  box-shadow:0 8px 26px rgba(174,115,148,.28);
+}
+
+header{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid var(--em);padding-bottom:12px;margin-bottom:16px}
+h1{margin:0;font-size:26px;font-weight:900;color:var(--em);text-shadow:0 0 12px rgba(0,229,214,.45)}
+.sh{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px}
+.st{font-size:21px;font-weight:900;color:var(--tx);margin:0;letter-spacing:-0.2px}
+.rw{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+
+/* [보라색 입력 박스 3개: Purple Rain #260B2C + Snow White #FFFFFF] */
+input[type="text"],textarea,select{
+  width:100%;background:var(--box);color:#FFFFFF;
+  border:2px solid var(--em);border-radius:12px;padding:12px 14px;
+  font-size:17px;font-weight:700;font-family:inherit;outline:none;
+}
+input::placeholder,textarea::placeholder{color:rgba(255,255,255,0.75);font-weight:600}
+textarea{min-height:190px;line-height:1.65;resize:vertical}
+.grid2{display:grid;grid-template-columns:1.25fr 0.75fr;gap:16px}
+@media(max-width:900px){.grid2{grid-template-columns:1fr}}
+
+/* [Browser Storage Vault 카드: Purple Rain #260B2C] */
+.vault-list{display:flex;flex-direction:column;gap:8px;max-height:260px;overflow-y:auto}
+.v-item{
+  display:flex;justify-content:space-between;align-items:center;gap:10px;
+  background:var(--box);border:1.5px solid var(--em);border-radius:10px;padding:9px 12px;color:#FFFFFF;font-weight:700;
+}
+</style>
+
+<div class="w">
+  <!-- [1. HEADER] -->
+  <header>
+    <div>
+      <h1>[NKPST] Ecstasy Jr. - Lyrical &amp; Prompt Architect</h1>
+      <div style="color:#FFFFFF;font-size:14px;font-weight:700">15D Wholeness Engine | (C) &amp; (P) 2026-Present SAEBYUK</div>
+    </div>
+    <div class="rw">
+      <button class="btn" onclick="saveSong()">Save to Vault</button>
+      <button class="btn-dark" onclick="clearAll()">New Project</button>
+    </div>
+  </header>
+
+  <!-- [2. TITLE BOX] -->
+  <div class="cd">
+    <div class="sh">
+      <h2 class="st">1. Song Title &amp; Chakra / Frequency Tag</h2>
+      <span id="status" style="font-size:15px;font-weight:900;color:var(--tx)">Ready</span>
+    </div>
+    <input type="text" id="songTitle" placeholder="Enter Song Title (e.g., 432Hz Deep Earth Awakening)..." />
+  </div>
+
+  <!-- [3. LYRICS BOX & STYLE PROMPT BOX] -->
+  <div class="grid2">
+    <div class="cd">
+      <div class="sh">
+        <h2 class="st">2. Lyrics &amp; Vocal Structure Box</h2>
+        <div class="rw">
+          <button class="btn" onclick="copyBox('lyricsBox','Lyrics')">Copy Lyrics</button>
+        </div>
+      </div>
+      <textarea id="lyricsBox" placeholder="[Intro]&#10;[Verse 1]&#10;[Chorus]&#10;Write your 15D lyrics here..."></textarea>
+    </div>
+
+    <div class="cd">
+      <div class="sh">
+        <h2 class="st">3. Suno Style Prompt Box</h2>
+        <div class="rw">
+          <button class="btn" onclick="copyBox('promptBox','Style Prompt')">Copy Prompt</button>
+        </div>
+      </div>
+      <textarea id="promptBox" placeholder="432Hz, deep alto, healing ambient, spatial breathing, hypnotic groove..."></textarea>
+    </div>
+  </div>
+
+  <!-- [4. BROWSER STORAGE VAULT] -->
+  <div class="cd">
+    <div class="sh">
+      <h2 class="st">4. Browser Storage Vault (Auto-Saved Archive)</h2>
+      <span id="vaultCount" style="font-size:15px;font-weight:900;color:var(--tx)">0 Saved</span>
+    </div>
+    <div id="vaultList" class="vault-list"></div>
+  </div>
+</div>
+
+<script>
+const KEY = "NKPST_ECSTASY_JR_VAULT_V1";
+const el = id => document.getElementById(id);
+
+function getVault(){
+  try { return JSON.parse(localStorage.getItem(KEY) || "[]"); }
+  catch(e){ return []; }
+}
+function setVault(arr){
+  localStorage.setItem(KEY, JSON.stringify(arr));
+  renderVault();
+}
+function saveSong(){
+  const title = el("songTitle").value.trim() || "Untitled Track";
+  const lyrics = el("lyricsBox").value;
+  const prompt = el("promptBox").value;
+  const list = getVault();
+  const idx = list.findIndex(x => x.title === title);
+  const item = { title, lyrics, prompt, date: new Date().toLocaleString() };
+  if(idx >= 0) list[idx] = item; else list.unshift(item);
+  setVault(list);
+  el("status").textContent = "Saved: " + title;
+}
+function loadSong(i){
+  const item = getVault()[i];
+  if(!item) return;
+  el("songTitle").value = item.title;
+  el("lyricsBox").value = item.lyrics;
+  el("promptBox").value = item.prompt;
+  el("status").textContent = "Loaded: " + item.title;
+}
+function delSong(i){
+  const list = getVault();
+  list.splice(i, 1);
+  setVault(list);
+}
+function clearAll(){
+  el("songTitle").value = "";
+  el("lyricsBox").value = "";
+  el("promptBox").value = "";
+  el("status").textContent = "New Blank Canvas";
+}
+function copyBox(id, label){
+  navigator.clipboard.writeText(el(id).value);
+  el("status").textContent = label + " Copied!";
+}
+function renderVault(){
+  const list = getVault();
+  el("vaultCount").textContent = list.length + " Saved";
+  el("vaultList").innerHTML = list.length ? list.map((x, i) => `
+    <div class="v-item">
+      <div><strong>${x.title}</strong> <span style="font-size:13px;color:#FFB7CE">(${x.date})</span></div>
+      <div class="rw">
+        <button class="btn" onclick="loadSong(${i})">Load</button>
+        <button class="btn-dark" onclick="delSong(${i})">Delete</button>
+      </div>
+    </div>
+  `).join("") : `<div style="color:#080112;font-weight:700">No saved tracks yet. Click "Save to Vault" above.</div>`;
+}
+renderVault();
+</script>
+
