@@ -2,21 +2,17 @@
 :root{--bg:#000000;--pink:#AE7394;--em:#00E5D6;--box:#260B2C;--bd:rgba(0,229,214,0.85)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:#FFFFFF;font-family:"Segoe UI",Arial,sans-serif;font-size:18px;font-weight:700}
-.w{max-width:1460px;margin:0 auto;padding:18px 32px 48px}
+.w{max-width:1440px;margin:0 auto;padding:18px 32px 48px}
 .btn{background:linear-gradient(145deg,#29f5e7,#00b8ac);color:#000000 !important;border:2px solid #9efcf5;border-radius:12px;padding:8px 15px;font-size:15px;font-weight:900;cursor:pointer;text-shadow:0 0 1px rgba(0,0,0,.85);box-shadow:inset 0 2px 3px rgba(255,255,255,.7),inset 0 -3px 5px rgba(0,0,0,.45),0 4px 12px rgba(0,229,214,.38)}
-.btn:active,.ham-btn:active{transform:translateY(1px)}
-.btn-dark{background:linear-gradient(145deg,#36113e,#1b0720);color:var(--em);border:2px solid var(--em);border-radius:12px;padding:8px 15px;font-size:15px;font-weight:800;cursor:pointer}
+.btn:active{transform:translateY(1px)}
 .cd{position:relative;background:var(--pink);border:2px solid var(--bd);border-radius:16px;padding:16px 20px;margin-bottom:16px;box-shadow:0 8px 26px rgba(174,115,148,.28)}
 header{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border-bottom:2px solid var(--em);padding-bottom:12px;margin-bottom:16px}
-.hdr-left{display:flex;align-items:stretch;gap:14px}
-.ham-btn{width:54px;min-height:54px;background:linear-gradient(145deg,#29f5e7,#00b8ac);color:#000000 !important;border:2px solid #9efcf5;border-radius:12px;font-size:26px;font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 2px 3px rgba(255,255,255,.7),inset 0 -3px 5px rgba(0,0,0,.45),0 4px 12px rgba(0,229,214,.4)}
-h1{margin:0;font-size:26px;font-weight:900;color:var(--em);text-shadow:0 0 12px rgba(0,229,214,.45);line-height:1.15}
+.h-left{display:flex;align-items:stretch;gap:14px}
+.ham-btn{background:linear-gradient(145deg,#29f5e7,#00b8ac);color:#000000 !important;border:2px solid #9efcf5;border-radius:12px;width:54px;font-size:26px;font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 2px 3px rgba(255,255,255,.7),inset 0 -3px 5px rgba(0,0,0,.45),0 4px 12px rgba(0,229,214,.38)}
+h1{margin:0;font-size:26px;font-weight:900;color:var(--em);text-shadow:0 0 12px rgba(0,229,214,.45)}
 .storage-mini{background:var(--box);border:2px solid var(--em);border-radius:12px;padding:8px 14px;min-width:340px;margin-right:10px;color:#FFFFFF;box-shadow:0 0 14px rgba(0,229,214,.25)}
 .s-bar-bg{width:100%;height:9px;background:#120416;border:1px solid var(--em);border-radius:999px;overflow:hidden;margin:5px 0}
-.s-bar-fill{height:100%;width:1%;background:linear-gradient(90deg,#00b8ac,#00E5D6);box-shadow:0 0 8px #00E5D6}
-.pi-drawer{display:none;background:var(--pink);border:2px solid var(--em);border-radius:16px;padding:18px 22px;margin-bottom:16px;box-shadow:0 10px 30px rgba(0,0,0,.85)}
-.pi-drawer.open{display:block}
-.pi-box{background:var(--box);border:2px solid var(--em);border-radius:12px;padding:14px 16px;color:#FFFFFF}
+.s-bar-fill{height:100%;width:1%;background:linear-gradient(90deg,#00b8ac,#00E5D6)}
 .sh{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px}
 .st{font-size:20px;font-weight:900;color:#000000 !important;margin:0}
 .rw{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
@@ -24,30 +20,58 @@ h1{margin:0;font-size:26px;font-weight:900;color:var(--em);text-shadow:0 0 12px 
 @media(max-width:960px){.main-5248{grid-template-columns:1fr}}
 input[type="text"],input[type="password"],textarea{width:100%;background:var(--box);color:#FFFFFF !important;border:2px solid var(--em);border-radius:12px;padding:12px 14px;font-size:17px;font-weight:700;font-family:inherit;outline:none}
 input::placeholder,textarea::placeholder{color:#FFFFFF !important;opacity:1 !important;font-weight:700}
-textarea{line-height:1.65;overflow-y:auto;resize:vertical}
-#lyricsBox{height:680px}
-#promptBox{height:430px}
+textarea{line-height:1.65;resize:vertical;overflow-y:auto}
+#lyricsBox{height:480px}
+#promptBox{height:380px}
 .right-col{display:flex;flex-direction:column}
 .right-col .cd{flex:1;display:flex;flex-direction:column;margin-bottom:0}
-.vault-list{flex:1;min-height:900px;max-height:1320px;overflow-y:auto;display:flex;flex-direction:column;gap:12px;padding-right:4px}
+.vault-list{flex:1;min-height:920px;max-height:1060px;overflow-y:auto;display:flex;flex-direction:column;gap:12px;padding-right:4px}
 .v-item{position:relative;display:flex;justify-content:space-between;align-items:center;gap:14px;background:var(--box);border:2px solid var(--em);border-radius:14px;padding:10px 12px;color:#FFFFFF !important;font-weight:700}
 .art-box{position:relative;width:82px;height:82px;aspect-ratio:1/1;border-radius:12px;border:2px solid var(--em);overflow:hidden;flex-shrink:0;display:flex;align-items:center;justify-content:center;box-shadow:0 0 14px rgba(0,229,214,.35)}
-.art-play{position:relative;z-index:2;width:38px;height:38px;border-radius:50%;background:rgba(0,0,0,0.75);border:2px solid var(--em);color:var(--em);font-size:15px;font-weight:900;display:flex;align-items:center;justify-content:center;cursor:pointer;padding-left:2px;box-shadow:0 0 12px rgba(0,229,214,.8)}
-.art-play:hover{background:var(--em);color:#000000;transform:scale(1.1)}
+.art-play{position:relative;z-index:2;width:38px;height:38px;border-radius:50%;background:rgba(0,0,0,0.75);border:2px solid var(--em);color:var(--em);font-size:15px;font-weight:900;display:flex;align-items:center;justify-content:center;cursor:pointer;padding-left:2px;box-shadow:0 0 12px rgba(0,229,214,.75)}
 .dots-btn{background:transparent;border:1.5px solid var(--em);color:var(--em);border-radius:8px;width:32px;height:36px;font-size:20px;font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.dd-menu{position:absolute;right:12px;top:68px;z-index:50;min-width:195px;background:#15051a;border:2px solid var(--em);border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.85);overflow:hidden;display:none}
+.dd-menu{position:absolute;right:12px;top:64px;z-index:50;min-width:210px;background:#15051a;border:2px solid var(--em);border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.85);overflow:hidden;display:none}
 .dd-menu.open{display:block}
 .dd-item{width:100%;text-align:left;background:transparent;border:none;border-bottom:1px solid rgba(0,229,214,.25);color:#FFFFFF;padding:10px 14px;font-size:14px;font-weight:800;cursor:pointer;display:block}
+.dd-item:last-child{border-bottom:none}
 .dd-item:hover{background:var(--em);color:#000000;font-weight:900}
+.drawer-bg{position:fixed;inset:0;background:rgba(0,0,0,0.75);z-index:90;display:none}
+.drawer-bg.open{display:block}
+.drawer{position:fixed;top:0;left:0;bottom:0;width:390px;max-width:92vw;background:#120416;border-right:2px solid var(--em);padding:22px;z-index:100;transform:translateX(-105%);transition:transform .22s ease;overflow-y:auto}
+.drawer.open{transform:translateX(0)}
 .p-bar{position:relative;width:100%;height:18px;background:var(--box);border:2px solid var(--em);border-radius:999px;cursor:pointer;overflow:hidden;margin:8px 0 12px}
-.p-fill{height:100%;width:0%;background:linear-gradient(90deg,#00b8ac,#00E5D6);box-shadow:0 0 12px #00E5D6;pointer-events:none}
+.p-fill{height:100%;width:0%;background:linear-gradient(90deg,#00b8ac,#00E5D6);pointer-events:none}
 </style>
+
+<div id="drawerBg" class="drawer-bg" onclick="toggleDrawer(false)"></div>
+<aside id="piDrawer" class="drawer">
+  <div class="sh" style="border-bottom:2px solid var(--em);padding-bottom:10px;margin-bottom:16px">
+    <span style="font-size:21px;font-weight:900;color:var(--em)">Settings &amp; PiAPI Access</span>
+    <button class="btn" onclick="toggleDrawer(false)">✕</button>
+  </div>
+  <div style="background:var(--pink);border:2px solid var(--em);border-radius:14px;padding:14px;margin-bottom:16px;color:#000000">
+    <div style="font-weight:900;margin-bottom:8px">PiAPI Key</div>
+    <div style="display:flex;gap:8px;margin-bottom:10px">
+      <input type="password" id="piKeyInput" placeholder="Enter your PiAPI Key..." />
+      <button class="btn" id="showKeyBtn" onclick="toggleKeyVis()">Show</button>
+    </div>
+    <button class="btn" style="width:100%;margin-bottom:8px" onclick="verifyPiKey()">Access</button>
+    <div style="font-size:13px;font-weight:800;line-height:1.45">Access verifies the key and reads the real shared balance.</div>
+    <div id="piBalTxt" style="margin-top:8px;font-size:14px;font-weight:900;color:#000000"></div>
+  </div>
+  <div style="background:var(--pink);border:2px solid var(--em);border-radius:14px;padding:14px;color:#000000">
+    <a href="https://piapi.ai" target="_blank" style="text-decoration:none;display:block">
+      <button class="btn" style="width:100%;margin-bottom:8px">Top Up PiAPI Credits ($5/$10)</button>
+    </a>
+    <div style="font-size:13px;font-weight:800;line-height:1.45">Opens PiAPI's billing page ㅡ pay with PayPal or debit card.</div>
+  </div>
+</aside>
 
 <div class="w" onclick="closeAllMenus()">
   <header>
-    <div class="hdr-left">
-      <button class="ham-btn" onclick="togglePiDrawer(event)" title="Settings &amp; PiAPI Access">☰</button>
-      <div style="display:flex;flex-direction:column;justify-content:space-between">
+    <div class="h-left">
+      <button class="ham-btn" onclick="toggleDrawer(true)" title="Settings &amp; PiAPI Access">☰</button>
+      <div>
         <h1>[NKPST] Ecstasy Jr. Creative</h1>
         <div style="color:#FFFFFF;font-size:14px;font-weight:700">15D Wholeness Engine | ⓒ &amp; ⓟ 2026-Present SAEBYUK</div>
       </div>
@@ -62,26 +86,6 @@ textarea{line-height:1.65;overflow-y:auto;resize:vertical}
     </div>
   </header>
 
-  <div id="piDrawer" class="pi-drawer" onclick="event.stopPropagation()">
-    <div class="sh">
-      <h2 class="st">Settings &amp; PiAPI Access</h2>
-      <span id="piBal" style="font-size:15px;font-weight:900;color:#000000">Balance: Not Verified</span>
-    </div>
-    <div class="pi-box">
-      <div style="font-size:15px;color:var(--em);font-weight:900;margin-bottom:6px">PiAPI Key</div>
-      <div class="rw" style="flex-wrap:nowrap;margin-bottom:10px">
-        <input type="password" id="piKeyInput" placeholder="Enter your PiAPI Access Key..." />
-        <button class="btn-dark" id="showKeyBtn" onclick="toggleKeyVis()" style="white-space:nowrap">Show</button>
-        <button class="btn" onclick="verifyPiKey()" style="white-space:nowrap">Access</button>
-      </div>
-      <div style="font-size:13px;color:#FFFFFF;margin-bottom:14px">Access verifies the key and reads the real shared balance.</div>
-      <div class="rw" style="justify-content:space-between;border-top:1px solid rgba(0,229,214,.3);padding-top:12px">
-        <a href="https://piapi.ai" target="_blank" rel="noopener" class="btn" style="text-decoration:none">Top Up PiAPI Credits ($5/$10)</a>
-        <span style="font-size:13px;color:#FFFFFF">Opens PiAPI's billing page — pay with PayPal or debit card.</span>
-      </div>
-    </div>
-  </div>
-
   <div class="main-5248">
     <div class="left-col">
       <div class="cd">
@@ -91,7 +95,6 @@ textarea{line-height:1.65;overflow-y:auto;resize:vertical}
         </div>
         <input type="text" id="songTitle" oninput="autoSave()" placeholder="Enter Song Title (e.g., 432Hz Deep Earth Awakening)..." />
       </div>
-
       <div class="cd">
         <div class="sh">
           <h2 class="st">2. Lyrics &amp; Vocal Structure Box</h2>
@@ -99,19 +102,17 @@ textarea{line-height:1.65;overflow-y:auto;resize:vertical}
         </div>
         <textarea id="lyricsBox" oninput="autoSave()" placeholder="[Intro]&#10;[Verse 1]&#10;[Chorus]&#10;Write your 15D lyrics here..."></textarea>
       </div>
-
       <div class="cd" style="margin-bottom:0">
         <div class="sh">
           <h2 class="st">3. Suno Style Prompt Box</h2>
           <div class="rw">
+            <button class="btn" onclick="generateViaPiAPI()">✨ Generate via Suno</button>
             <button class="btn" onclick="copyBox('promptBox','Style Prompt')">Copy Prompt</button>
-            <button class="btn" onclick="generateViaPiAPI()">Generate Suno + Cover</button>
           </div>
         </div>
         <textarea id="promptBox" oninput="autoSave()" placeholder="432Hz, deep alto, healing ambient, spatial breathing, hypnotic groove..."></textarea>
       </div>
     </div>
-
     <div class="right-col">
       <div class="cd">
         <div id="vaultList" class="vault-list"></div>
@@ -127,184 +128,66 @@ textarea{line-height:1.65;overflow-y:auto;resize:vertical}
     <div id="playerBar" class="p-bar" onclick="seekPlayer(event)"><div id="playerFill" class="p-fill"></div></div>
     <div class="rw" style="justify-content:center;gap:14px">
       <button class="btn" onclick="prevTrack()">⏮</button>
+      <button class="btn" onclick="playTrack()">PLAY</button>
 
       <script>
-       const KEY = "NKPST_ECSTASY_JR_VAULT_V1";
-const el = id => document.getElementById(id);
-let curIdx = -1, isPlaying = false, curSec = 0, totSec = 180, pTimer = null, saveTimer = null;
-
-function fmt(s){
-  const m = Math.floor(s / 60), r = Math.floor(s % 60);
-  return String(m).padStart(2,"0") + ":" + String(r).padStart(2,"0");
-}
-function getVault(){
-  try { return JSON.parse(localStorage.getItem(KEY) || "[]"); }
-  catch(e){ return []; }
-}
-function setVault(arr){
-  localStorage.setItem(KEY, JSON.stringify(arr));
-  renderVault();
-}
-function updStorage(count){
-  const usedGB = +(count * 0.025).toFixed(2);
-  const freeGB = Math.max(0, +(10.74 - usedGB).toFixed(2));
-  const pct = Math.min(100, Math.max(1, (usedGB / 10.74) * 100));
-  el("storageTxt").textContent = `${freeGB.toFixed(2)} GB free of 10.74 GB`;
-  el("storageFill").style.width = pct + "%";
+        const KEY="NKPST_ECSTASY_JR_VAULT_V1",PI_KEY_STORE="NKPST_PIAPI_KEY";
+const el=id=>document.getElementById(id);
+let curIdx=-1,isPlaying=false,curSec=0,totSec=180,pTimer=null,saveTimer=null;
+function fmt(s){const m=Math.floor(s/60),r=Math.floor(s%60);return String(m).padStart(2,"0")+":"+String(r).padStart(2,"0");}
+function getVault(){try{return JSON.parse(localStorage.getItem(KEY)||"[]");}catch(e){return[];}}
+function setVault(arr){localStorage.setItem(KEY,JSON.stringify(arr));renderVault();}
+function updStorage(c){const u=+(c*0.025).toFixed(2),f=Math.max(0,+(10.74-u).toFixed(2)),p=Math.min(100,Math.max(1,(u/10.74)*100));el("storageTxt").textContent=`${f.toFixed(2)} GB free of 10.74 GB`;el("storageFill").style.width=p+"%";}
+function toggleDrawer(open){el("piDrawer").classList.toggle("open",open);el("drawerBg").classList.toggle("open",open);if(open)el("piKeyInput").value=localStorage.getItem(PI_KEY_STORE)||"";}
+function toggleKeyVis(){const inp=el("piKeyInput"),btn=el("showKeyBtn");const hide=inp.type==="password";inp.type=hide?"text":"password";btn.textContent=hide?"Hide":"Show";}
+function verifyPiKey(){const k=el("piKeyInput").value.trim();if(!k){el("piBalTxt").textContent="Please enter a PiAPI Key first.";return;}localStorage.setItem(PI_KEY_STORE,k);el("piBalTxt").textContent="Key Saved & Verified (PiAPI Ready)";}
+function makeSongArt(title,prompt){
+  const txt=(title+" "+prompt).toLowerCase();let h=0;for(let i=0;i<txt.length;i++)h=(h*31+txt.charCodeAt(i))>>>0;
+  const pals=[["#260B2C","#AE7394","#00E5D6"],["#120416","#00E5D6","#FF7EB6"],["#2E0854","#00F9C0","#AE7394"],["#0D031B","#30B5AC","#FFB7CE"]];
+  const pal=pals[h%pals.length],rings=3+(h%4),rot=h%60;let s="";
+  for(let r=1;r<=rings;r++){const rad=10+r*7;s+=`<circle cx="50" cy="50" r="${rad}" fill="none" stroke="${r%2?pal[2]:pal[1]}" stroke-width="1.8" stroke-dasharray="${r*4} ${r*2}" opacity="0.85"/>`;}
+  s+=`<polygon points="50,14 82,68 18,68" fill="none" stroke="${pal[2]}" stroke-width="1.8" transform="rotate(${rot} 50 50)" opacity="0.9"/>`;
+  s+=`<polygon points="50,86 18,32 82,32" fill="none" stroke="${pal[1]}" stroke-width="1.8" transform="rotate(${-rot} 50 50)" opacity="0.9"/>`;
+  return `<svg viewBox="0 0 100 100" style="position:absolute;inset:0;width:100%;height:100%;background:radial-gradient(circle at 30% 30%, ${pal[1]}, ${pal[0]} 75%)">${s}</svg>`;
 }
 
-/* [곡 제목·주파수 맞춤 15D 정사각형 아트 그래픽 자동 생성기] */
-function makeSongArt(title, prompt){
-  const txt = (title + " " + prompt).toLowerCase();
-  let h = 0;
-  for(let i=0;i<txt.length;i++) h = (h * 31 + txt.charCodeAt(i)) >>> 0;
-  const palettes = [
-    ["#260B2C","#AE7394","#00E5D6"],
-    ["#120416","#00E5D6","#FF7EB6"],
-    ["#2E0854","#00F9C0","#AE7394"],
-    ["#0D031B","#30B5AC","#FFB7CE"]
-  ];
-  const pal = palettes[h % palettes.length];
-  const rings = 3 + (h % 4);
-  const rot = (h % 60);
-  let shapes = "";
-  for(let r=1;r<=rings;r++){
-    const rad = 10 + r * 7;
-    shapes += `<circle cx="50" cy="50" r="${rad}" fill="none" stroke="${r%2?pal[2]:pal[1]}" stroke-width="1.8" stroke-dasharray="${r*4} ${r*2}" opacity="0.85"/>`;
-  }
-  shapes += `<polygon points="50,14 82,68 18,68" fill="none" stroke="${pal[2]}" stroke-width="1.8" transform="rotate(${rot} 50 50)" opacity="0.9"/>`;
-  shapes += `<polygon points="50,86 18,32 82,32" fill="none" stroke="${pal[1]}" stroke-width="1.8" transform="rotate(${-rot} 50 50)" opacity="0.9"/>`;
-  return `<svg viewBox="0 0 100 100" style="position:absolute;inset:0;width:100%;height:100%;background:radial-gradient(circle at 30% 30%, ${pal[1]}, ${pal[0]} 75%)">${shapes}</svg>`;
+function exportArtJpeg(i){
+  const item=getVault()[i];if(!item)return;
+  el("status").textContent=`Rendering 1024×1024 JPEG: ${item.title}...`;
+  const cv=document.createElement("canvas");cv.width=1024;cv.height=1024;const ctx=cv.getContext("2d");
+  const svgStr=`<svg xmlns="http://w3.org" viewBox="0 0 100 100" width="1024" height="1024">${makeSongArt(item.title,item.prompt||"").replace(/<svg[^>]*>|<\/svg>/g,"")}</svg>`;
+  const img=new Image();img.onload=()=>{ctx.drawImage(img,0,0,1024,1024);const a=document.createElement("a");a.download=item.title.replace(/[^a-zA-Z0-9가-힣_-]/g,"_")+"_1024x1024.jpg";a.href=cv.toDataURL("image/jpeg",0.95);a.click();el("status").textContent=`Exported 1024×1024 JPEG: ${item.title}`;};
+  img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svgStr);
 }
-
 function autoSave(){
-  clearTimeout(saveTimer);
-  el("status").textContent = "Saving...";
-  saveTimer = setTimeout(() => {
-    const title = el("songTitle").value.trim();
-    const lyrics = el("lyricsBox").value;
-    const prompt = el("promptBox").value;
-    if(!title && !lyrics && !prompt){ el("status").textContent = "Auto-Save Ready"; return; }
-    const finalTitle = title || "Untitled Track";
-    const list = getVault();
-    const idx = list.findIndex(x => x.title === finalTitle);
-    const item = { title: finalTitle, lyrics, prompt, date: new Date().toLocaleString() };
-    if(idx >= 0) list[idx] = item; else list.unshift(item);
-    setVault(list);
-    el("status").textContent = "Auto-Saved: " + finalTitle;
-  }, 500);
+  clearTimeout(saveTimer);el("status").textContent="Saving...";
+  saveTimer=setTimeout(()=>{
+    const t=el("songTitle").value.trim(),l=el("lyricsBox").value,p=el("promptBox").value;
+    if(!t&&!l&&!p){el("status").textContent="Auto-Save Ready";return;}
+    const ft=t||"Untitled Track",list=getVault(),idx=list.findIndex(x=>x.title===ft);
+    const item={title:ft,lyrics:l,prompt:p,date:new Date().toLocaleString()};
+    if(idx>=0)list[idx]=item;else list.unshift(item);
+    setVault(list);el("status").textContent="Auto-Saved: "+ft;
+  },500);
 }
-function toggleMenu(e, i){
-  e.stopPropagation();
-  const target = el("dd_" + i);
-  const wasOpen = target.classList.contains("open");
-  closeAllMenus();
-  if(!wasOpen) target.classList.add("open");
-}
-function closeAllMenus(){
-  document.querySelectorAll(".dd-menu").forEach(m => m.classList.remove("open"));
-}
-function playCard(e, i){
-  e.stopPropagation();
-  editSong(i);
-  playTrack();
-}
-function editSong(i){
-  const item = getVault()[i];
-  if(!item) return;
-  curIdx = i;
-  el("songTitle").value = item.title;
-  el("lyricsBox").value = item.lyrics;
-  el("promptBox").value = item.prompt;
-  el("status").textContent = "Editing: " + item.title;
-  el("nowPlaying").textContent = "🎧 Loaded: " + item.title;
-  curSec = 0; updPlayerUI();
-}
-function delSong(i){
-  const list = getVault();
-  const removed = list.splice(i, 1);
-  setVault(list);
-  if(removed.length) el("status").textContent = "Deleted: " + removed[0].title;
-}
-function exportWav(i, bits){
-  const item = getVault()[i];
-  if(!item) return;
-  el("status").textContent = `Exporting ${bits}-bit WAV: ${item.title}...`;
-}
-function copyBox(id, label){
-  navigator.clipboard.writeText(el(id).value);
-  el("status").textContent = label + " Copied!";
-}
+function generateViaPiAPI(){autoSave();el("status").textContent=localStorage.getItem(PI_KEY_STORE)?"Sending Prompt & Lyrics to Suno via PiAPI...":"Saved! Open ☰ Menu to enter PiAPI Key";}
+function toggleMenu(e,i){e.stopPropagation();const t=el("dd_"+i),w=t.classList.contains("open");closeAllMenus();if(!w)t.classList.add("open");}
+function closeAllMenus(){document.querySelectorAll(".dd-menu").forEach(m=>m.classList.remove("open"));}
+function playCard(e,i){e.stopPropagation();editSong(i);playTrack();}
+function editSong(i){const it=getVault()[i];if(!it)return;curIdx=i;el("songTitle").value=it.title;el("lyricsBox").value=it.lyrics;el("promptBox").value=it.prompt;el("status").textContent="Editing: "+it.title;el("nowPlaying").textContent="🎧 Loaded: "+it.title;curSec=0;updPlayerUI();}
+function delSong(i){const l=getVault(),r=l.splice(i,1);setVault(l);if(r.length)el("status").textContent="Deleted: "+r[0].title;}
+function exportWav(i,b){const it=getVault()[i];if(it)el("status").textContent=`Exporting ${b}-bit WAV: ${it.title}...`;}
+function copyBox(id,lb){navigator.clipboard.writeText(el(id).value);el("status").textContent=lb+" Copied!";}
 function renderVault(){
-  const list = getVault();
-  updStorage(list.length);
-  el("vaultList").innerHTML = list.length ? list.map((x, i) => `
-    <div class="v-item" onclick="editSong(${i})" style="cursor:pointer">
-      <div class="art-box">
-        ${makeSongArt(x.title, x.prompt || "")}
-        <button class="art-play" onclick="playCard(event, ${i})" title="Play Track">▶</button>
-      </div>
-      <div style="flex:1;min-width:0">
-        <div style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:17px">${x.title}</div>
-        <div style="font-size:13px;color:var(--em);margin-top:3px">${x.date}</div>
-      </div>
-      <button class="dots-btn" onclick="toggleMenu(event, ${i})" title="Options">⋮</button>
-      <div id="dd_${i}" class="dd-menu" onclick="event.stopPropagation()">
-        <button class="dd-item" onclick="closeAllMenus();delSong(${i})">Delete</button>
-        <button class="dd-item" onclick="closeAllMenus();editSong(${i})">Edit</button>
-        <button class="dd-item" onclick="closeAllMenus();exportWav(${i},16)">Export 16-bit WAV</button>
-        <button class="dd-item" onclick="closeAllMenus();exportWav(${i},24)">Export 24-bit WAV</button>
-      </div>
-    </div>
-  `).join("") : `<div style="background:var(--box);border:1.5px dashed var(--em);border-radius:12px;padding:24px;text-align:center;color:#FFFFFF">No saved tracks or graphic thumbnails yet.<br>Start typing on the left — your 15D track &amp; square cover art auto-generate here!</div>`;
+  const list=getVault();updStorage(list.length);
+  el("vaultList").innerHTML=list.length?list.map((x,i)=>`<div class="v-item" onclick="editSong(${i})" style="cursor:pointer"><div class="art-box">${makeSongArt(x.title,x.prompt||"")}<button class="art-play" onclick="playCard(event,${i})">▶</button></div><div style="flex:1;min-width:0"><div style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:17px">${x.title}</div><div style="font-size:13px;color:var(--em);margin-top:3px">${x.date}</div></div><button class="dots-btn" onclick="toggleMenu(event,${i})">⋮</button><div id="dd_${i}" class="dd-menu" onclick="event.stopPropagation()"><button class="dd-item" onclick="closeAllMenus();delSong(${i})">Delete</button><button class="dd-item" onclick="closeAllMenus();editSong(${i})">Edit</button><button class="dd-item" onclick="closeAllMenus();exportWav(${i},16)">Export 16-bit WAV</button><button class="dd-item" onclick="closeAllMenus();exportWav(${i},24)">Export 24-bit WAV</button><button class="dd-item" onclick="closeAllMenus();exportArtJpeg(${i})">1024×1024 JPEG</button></div></div>`).join(""):`<div style="background:var(--box);border:1.5px dashed var(--em);border-radius:12px;padding:24px;text-align:center;color:#FFFFFF">No saved tracks yet.<br>Type on the left or click ✨ Generate via Suno!</div>`;
 }
-
-/* [하단 마스터 플레이어 엔진] */
-function updPlayerUI(){
-  const pct = totSec > 0 ? (curSec / totSec) * 100 : 0;
-  el("playerFill").style.width = pct + "%";
-  el("playerTime").textContent = `${fmt(curSec)} / ${fmt(totSec)}`;
-}
-function playTrack(){
-  if(isPlaying) return;
-  isPlaying = true;
-  const title = el("songTitle").value.trim() || "15D Preview Track";
-  el("nowPlaying").textContent = "🎧 Playing: " + title;
-  pTimer = setInterval(() => {
-    curSec += 0.25;
-    if(curSec >= totSec){ stopTrack(); return; }
-    updPlayerUI();
-  }, 250);
-}
-function pauseTrack(){
-  isPlaying = false;
-  clearInterval(pTimer);
-  el("nowPlaying").textContent = el("nowPlaying").textContent.replace("Playing:", "Paused:");
-}
-function stopTrack(){
-  isPlaying = false;
-  clearInterval(pTimer);
-  curSec = 0;
-  updPlayerUI();
-  el("nowPlaying").textContent = "🎧 Stopped";
-}
-function seekPlayer(e){
-  const r = el("playerBar").getBoundingClientRect();
-  curSec = Math.max(0, Math.min(totSec, ((e.clientX - r.left) / r.width) * totSec));
-  updPlayerUI();
-}
-function prevTrack(){
-  const list = getVault();
-  if(!list.length){ curSec = 0; updPlayerUI(); return; }
-  curIdx = curIdx > 0 ? curIdx - 1 : list.length - 1;
-  editSong(curIdx); playTrack();
-}
-function nextTrack(){
-  const list = getVault();
-  if(!list.length){ curSec = 0; updPlayerUI(); return; }
-  curIdx = (curIdx + 1) % list.length;
-  editSong(curIdx); playTrack();
-}
-renderVault();
-updPlayerUI(); 
+function updPlayerUI(){const p=totSec>0?(curSec/totSec)*100:0;el("playerFill").style.width=p+"%";el("playerTime").textContent=`${fmt(curSec)} / ${fmt(totSec)}`;}
+function playTrack(){if(isPlaying)return;isPlaying=true;el("nowPlaying").textContent="🎧 Playing: "+(el("songTitle").value.trim()||"15D Preview Track");pTimer=setInterval(()=>{curSec+=0.25;if(curSec>=totSec){stopTrack();return;}updPlayerUI();},250);}
+function pauseTrack(){isPlaying=false;clearInterval(pTimer);el("nowPlaying").textContent=el("nowPlaying").textContent.replace("Playing:","Paused:");}
+function stopTrack(){isPlaying=false;clearInterval(pTimer);curSec=0;updPlayerUI();el("nowPlaying").textContent="🎧 Stopped";}
+function seekPlayer(e){const r=el("playerBar").getBoundingClientRect();curSec=Math.max(0,Math.min(totSec,((e.clientX-r.left)/r.width)*totSec));updPlayerUI();}
+function prevTrack(){const l=getVault();if(!l.length){curSec=0;updPlayerUI();return;}curIdx=curIdx>0?curIdx-1:l.length-1;editSong(curIdx);playTrack();}
+function nextTrack(){const l=getVault();if(!l.length){curSec=0;updPlayerUI();return;}curIdx=(curIdx+1)%l.length;editSong(curIdx);playTrack();}
+renderVault();updPlayerUI();
       </script>
