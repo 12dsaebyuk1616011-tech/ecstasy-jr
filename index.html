@@ -7,7 +7,7 @@ body{margin:0;background:var(--bg);color:#FFFFFF;font-family:"Segoe UI",Arial,sa
 .btn:active{transform:translateY(1px)}
 .cd{position:relative;background:var(--pink);border:2px solid var(--bd);border-radius:16px;padding:16px 20px;margin-bottom:16px;box-shadow:0 8px 26px rgba(174,115,148,.28)}
 header{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border-bottom:2px solid var(--em);padding-bottom:12px;margin-bottom:16px}
-.h-left{display:flex;align-items:stretch;gap:14px}
+.h-left{display:flex;align-items:stretch;gap:14px;margin-left:10px}
 .ham-btn{background:linear-gradient(145deg,#29f5e7,#00b8ac);color:#000000 !important;border:2px solid #9efcf5;border-radius:12px;width:54px;font-size:26px;font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 2px 3px rgba(255,255,255,.7),inset 0 -3px 5px rgba(0,0,0,.45),0 4px 12px rgba(0,229,214,.38)}
 h1{margin:0;font-size:26px;font-weight:900;color:var(--em);text-shadow:0 0 12px rgba(0,229,214,.45)}
 .storage-mini{background:var(--box);border:2px solid var(--em);border-radius:12px;padding:8px 14px;min-width:340px;margin-right:10px;color:#FFFFFF;box-shadow:0 0 14px rgba(0,229,214,.25)}
@@ -120,7 +120,7 @@ textarea{line-height:1.65;resize:vertical;overflow-y:auto}
     </div>
   </div>
 
-  <div class="cd" style="margin-top:18px;margin-bottom:0">
+   <div class="cd" style="margin-top:18px;margin-bottom:0">
     <div class="sh" style="margin-bottom:4px">
       <span id="nowPlaying" style="font-size:17px;font-weight:900;color:#000000">🎧 Ready to Play Track</span>
       <span id="playerTime" style="font-family:monospace;font-size:16px;font-weight:900;color:#000000">00:00 / 00:00</span>
@@ -129,9 +129,15 @@ textarea{line-height:1.65;resize:vertical;overflow-y:auto}
     <div class="rw" style="justify-content:center;gap:14px">
       <button class="btn" onclick="prevTrack()">⏮</button>
       <button class="btn" onclick="playTrack()">PLAY</button>
+      <button class="btn" onclick="pauseTrack()">PAUSE</button>
+      <button class="btn" onclick="stopTrack()">STOP</button>
+      <button class="btn" onclick="nextTrack()">⏭</button>
+    </div>
+  </div>
+</div>
 
-      <script>
-        const KEY="NKPST_ECSTASY_JR_VAULT_V1",PI_KEY_STORE="NKPST_PIAPI_KEY";
+<script>
+  const KEY="NKPST_ECSTASY_JR_VAULT_V1",PI_KEY_STORE="NKPST_PIAPI_KEY";
 const el=id=>document.getElementById(id);
 let curIdx=-1,isPlaying=false,curSec=0,totSec=180,pTimer=null,saveTimer=null;
 function fmt(s){const m=Math.floor(s/60),r=Math.floor(s%60);return String(m).padStart(2,"0")+":"+String(r).padStart(2,"0");}
@@ -150,44 +156,4 @@ function makeSongArt(title,prompt){
   s+=`<polygon points="50,86 18,32 82,32" fill="none" stroke="${pal[1]}" stroke-width="1.8" transform="rotate(${-rot} 50 50)" opacity="0.9"/>`;
   return `<svg viewBox="0 0 100 100" style="position:absolute;inset:0;width:100%;height:100%;background:radial-gradient(circle at 30% 30%, ${pal[1]}, ${pal[0]} 75%)">${s}</svg>`;
 }
-
-function exportArtJpeg(i){
-  const item=getVault()[i];if(!item)return;
-  el("status").textContent=`Rendering 1024×1024 JPEG: ${item.title}...`;
-  const cv=document.createElement("canvas");cv.width=1024;cv.height=1024;const ctx=cv.getContext("2d");
-  const svgStr=`<svg xmlns="http://w3.org" viewBox="0 0 100 100" width="1024" height="1024">${makeSongArt(item.title,item.prompt||"").replace(/<svg[^>]*>|<\/svg>/g,"")}</svg>`;
-  const img=new Image();img.onload=()=>{ctx.drawImage(img,0,0,1024,1024);const a=document.createElement("a");a.download=item.title.replace(/[^a-zA-Z0-9가-힣_-]/g,"_")+"_1024x1024.jpg";a.href=cv.toDataURL("image/jpeg",0.95);a.click();el("status").textContent=`Exported 1024×1024 JPEG: ${item.title}`;};
-  img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svgStr);
-}
-function autoSave(){
-  clearTimeout(saveTimer);el("status").textContent="Saving...";
-  saveTimer=setTimeout(()=>{
-    const t=el("songTitle").value.trim(),l=el("lyricsBox").value,p=el("promptBox").value;
-    if(!t&&!l&&!p){el("status").textContent="Auto-Save Ready";return;}
-    const ft=t||"Untitled Track",list=getVault(),idx=list.findIndex(x=>x.title===ft);
-    const item={title:ft,lyrics:l,prompt:p,date:new Date().toLocaleString()};
-    if(idx>=0)list[idx]=item;else list.unshift(item);
-    setVault(list);el("status").textContent="Auto-Saved: "+ft;
-  },500);
-}
-function generateViaPiAPI(){autoSave();el("status").textContent=localStorage.getItem(PI_KEY_STORE)?"Sending Prompt & Lyrics to Suno via PiAPI...":"Saved! Open ☰ Menu to enter PiAPI Key";}
-function toggleMenu(e,i){e.stopPropagation();const t=el("dd_"+i),w=t.classList.contains("open");closeAllMenus();if(!w)t.classList.add("open");}
-function closeAllMenus(){document.querySelectorAll(".dd-menu").forEach(m=>m.classList.remove("open"));}
-function playCard(e,i){e.stopPropagation();editSong(i);playTrack();}
-function editSong(i){const it=getVault()[i];if(!it)return;curIdx=i;el("songTitle").value=it.title;el("lyricsBox").value=it.lyrics;el("promptBox").value=it.prompt;el("status").textContent="Editing: "+it.title;el("nowPlaying").textContent="🎧 Loaded: "+it.title;curSec=0;updPlayerUI();}
-function delSong(i){const l=getVault(),r=l.splice(i,1);setVault(l);if(r.length)el("status").textContent="Deleted: "+r[0].title;}
-function exportWav(i,b){const it=getVault()[i];if(it)el("status").textContent=`Exporting ${b}-bit WAV: ${it.title}...`;}
-function copyBox(id,lb){navigator.clipboard.writeText(el(id).value);el("status").textContent=lb+" Copied!";}
-function renderVault(){
-  const list=getVault();updStorage(list.length);
-  el("vaultList").innerHTML=list.length?list.map((x,i)=>`<div class="v-item" onclick="editSong(${i})" style="cursor:pointer"><div class="art-box">${makeSongArt(x.title,x.prompt||"")}<button class="art-play" onclick="playCard(event,${i})">▶</button></div><div style="flex:1;min-width:0"><div style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:17px">${x.title}</div><div style="font-size:13px;color:var(--em);margin-top:3px">${x.date}</div></div><button class="dots-btn" onclick="toggleMenu(event,${i})">⋮</button><div id="dd_${i}" class="dd-menu" onclick="event.stopPropagation()"><button class="dd-item" onclick="closeAllMenus();delSong(${i})">Delete</button><button class="dd-item" onclick="closeAllMenus();editSong(${i})">Edit</button><button class="dd-item" onclick="closeAllMenus();exportWav(${i},16)">Export 16-bit WAV</button><button class="dd-item" onclick="closeAllMenus();exportWav(${i},24)">Export 24-bit WAV</button><button class="dd-item" onclick="closeAllMenus();exportArtJpeg(${i})">1024×1024 JPEG</button></div></div>`).join(""):`<div style="background:var(--box);border:1.5px dashed var(--em);border-radius:12px;padding:24px;text-align:center;color:#FFFFFF">No saved tracks yet.<br>Type on the left or click ✨ Generate via Suno!</div>`;
-}
-function updPlayerUI(){const p=totSec>0?(curSec/totSec)*100:0;el("playerFill").style.width=p+"%";el("playerTime").textContent=`${fmt(curSec)} / ${fmt(totSec)}`;}
-function playTrack(){if(isPlaying)return;isPlaying=true;el("nowPlaying").textContent="🎧 Playing: "+(el("songTitle").value.trim()||"15D Preview Track");pTimer=setInterval(()=>{curSec+=0.25;if(curSec>=totSec){stopTrack();return;}updPlayerUI();},250);}
-function pauseTrack(){isPlaying=false;clearInterval(pTimer);el("nowPlaying").textContent=el("nowPlaying").textContent.replace("Playing:","Paused:");}
-function stopTrack(){isPlaying=false;clearInterval(pTimer);curSec=0;updPlayerUI();el("nowPlaying").textContent="🎧 Stopped";}
-function seekPlayer(e){const r=el("playerBar").getBoundingClientRect();curSec=Math.max(0,Math.min(totSec,((e.clientX-r.left)/r.width)*totSec));updPlayerUI();}
-function prevTrack(){const l=getVault();if(!l.length){curSec=0;updPlayerUI();return;}curIdx=curIdx>0?curIdx-1:l.length-1;editSong(curIdx);playTrack();}
-function nextTrack(){const l=getVault();if(!l.length){curSec=0;updPlayerUI();return;}curIdx=(curIdx+1)%l.length;editSong(curIdx);playTrack();}
-renderVault();updPlayerUI();
-      </script>
+</script>
