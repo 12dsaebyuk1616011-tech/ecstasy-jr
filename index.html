@@ -419,4 +419,7 @@ document.head.insertAdjacentHTML("beforeend",`<style>header h1{font-size:36.5px 
 document.head.insertAdjacentHTML("beforeend",`<style>header .h-left > div{transform:scale(1.07) !important;transform-origin:left center !important;margin-left:4px !important}</style>`);
 
 document.head.insertAdjacentHTML("beforeend",`<style>header .h-left > div{transform:scale(1.13) !important;transform-origin:left center !important;margin-left:6px !important}</style>`);
+
+document.head.insertAdjacentHTML("beforeend",`<style>#chantModal .modal-box.is-max{width:98vw !important;max-width:98vw !important;height:95vh !important;max-height:95vh !important;transition:all .2s ease}</style>`);
+(function(){const sh=document.querySelector("#chantModal .sh"),xBtn=sh?.querySelector("button");if(sh&&xBtn&&!el("btnMaxChant")){const rw=document.createElement("div");rw.className="rw";const mBtn=document.createElement("button");mBtn.id="btnMaxChant";mBtn.className="btn";mBtn.textContent="🗖";mBtn.title="Maximize / Restore";mBtn.onclick=()=>{const box=document.querySelector("#chantModal .modal-box");const full=box.classList.toggle("is-max");mBtn.textContent=full?"🗗":"🗖";};rw.appendChild(mBtn);rw.appendChild(xBtn);sh.appendChild(rw);}})();
 </script>
