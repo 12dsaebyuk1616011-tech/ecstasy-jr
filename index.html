@@ -359,4 +359,23 @@ renderVault();
 
 const _origAutoSave=autoSave;autoSave=function(){_origAutoSave();setTimeout(()=>{const cp=el("chantPhoneticsBox")?.value||"",ft=el("songTitle").value.trim()||"Untitled Track",l=getVault(),i=l.findIndex(x=>x.title===ft);if(i>=0&&l[i].chantLyrics!==cp){l[i].chantLyrics=cp;localStorage.setItem(KEY,JSON.stringify(l));}},550);};
 const _origEditSong=editSong;editSong=function(i){_origEditSong(i);const it=getVault()[i];if(it&&el("chantPhoneticsBox"))el("chantPhoneticsBox").value=it.chantLyrics||"";};
+const NKPST_PHONETIC_RULE = `[NKPST 2-Symbol Cosmic Phonetic System (" & ')]
+1. Base Korean Hangul = Pure unrolled native Korean vowels & final consonants (받침).
+2. Double Quote (") after syllable:
+   - ㅂ+" = V sound (e.g., 바"=Va, 뱌"=V+ㅑ, 버"=V+ㅓ, 병"=V+ㅕㅇ, 벗"=V+ㅓㅅ, 븅"=V+ㅠㅇ)
+   - ㅈ+" = Z sound, unrolled (e.g., 지"=Z+ㅣ, 질"=Z+ㅣㄹ, 졸"=Z+ㅗㄹ, 쟐"=Z+ㅑㄹ, 징"=Z+ㅣㅇ)
+   - ㄷ/ㄸ+" = Th dental fricative (e.g., 따"=Th+ㅏ, 땨"=Th+ㅑ, 딸"=Th+ㅏㄹ, 땰"=Th+ㅑㄹ)
+   - ㅍ+" = F labiodental fricative (e.g., 파"=Fa, 퍼"=F+ㅓ, 풀"=F+ㅜㄹ)
+3. Single Quote (') after syllable:
+   - ㅈ/ㅉ+' = ts affricate like Japanese つ (e.g., 쯔'=ts+ㅡ, 쯜'=ts+ㅡㄹ, 쯥'=ts+ㅡㅂ)
+   - ㄹ+' = Retroflex R sound (e.g., 라'=Ra, 리'=Ri, 려'=R+ㅕ)
+4. STRICT LOCK: Keep melody, rhythm, tempo, and instrumentation 100% untouched. Refine ONLY Soul Chant phonetics.`;
+
+if(el("chantPhoneticsBox")) el("chantPhoneticsBox").placeholder = '예: 움 마테 파데온 · 바"(V) 지"(Z) 따"(Th) 파"(F) 쯔\'(ts) 라\'(R) — 한글 + " 와 \' 기호로 우주 모든 발음 표기';
+const _origOpenStudio = openChantStudio;
+openChantStudio = function(e, i){
+  _origOpenStudio(e, i);
+  const it = getVault()[i];
+  if(it && !it.chantDir) el("studioChantDir").value = NKPST_PHONETIC_RULE;
+};
 </script>
