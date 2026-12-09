@@ -424,4 +424,17 @@ document.head.insertAdjacentHTML("beforeend",`<style>#chantModal .modal-box.is-m
 (function(){const sh=document.querySelector("#chantModal .sh"),xBtn=sh?.querySelector("button");if(sh&&xBtn&&!el("btnMaxChant")){const rw=document.createElement("div");rw.className="rw";const mBtn=document.createElement("button");mBtn.id="btnMaxChant";mBtn.className="btn";mBtn.textContent="🗖";mBtn.title="Maximize / Restore";mBtn.onclick=()=>{const box=document.querySelector("#chantModal .modal-box");const full=box.classList.toggle("is-max");mBtn.textContent=full?"🗗":"🗖";};rw.appendChild(mBtn);rw.appendChild(xBtn);sh.appendChild(rw);}})();
 
 document.head.insertAdjacentHTML("beforeend",`<style>#chantModal .dz-box{min-height:180px !important;display:flex !important;flex-direction:column;justify-content:center;align-items:center}#studioChantLyrics{height:520px !important}#studioChantDir{height:500px !important}</style>`);
+
+document.head.insertAdjacentHTML("beforeend",`<style>#chantModal .btn-gen{margin-top:96px !important;margin-bottom:96px !important}</style>`);
+document.querySelectorAll("#chantModal .btn-gen").forEach(b=>b.textContent="Just Edit Phonetics");
+
+document.head.insertAdjacentHTML("beforeend",`<style>#chantModal .btn-gen{padding:37px 20px !important;font-size:24px !important;font-weight:900 !important;letter-spacing:0.8px !important}</style>`);
+
+document.head.insertAdjacentHTML("beforeend",`<style>#chantModal .sh h2.st{font-size:26pt !important;line-height:1.1 !important}</style>`);
+document.head.insertAdjacentHTML("beforeend",`<style>#chantModal .sh{flex-wrap:nowrap !important;gap:10px !important}#chantModal .sh h2.st{font-size:20pt !important;line-height:1.1 !important;white-space:nowrap !important}#chantModal .sh .rw{flex-shrink:0 !important;flex-wrap:nowrap !important}</style>`);
+document.head.insertAdjacentHTML("beforeend",`<style>#chantModal .modal-box > div[style*="margin-bottom"]{margin-top:22px !important}#chantModal .modal-box > div[style*="margin-bottom"] > div:first-child{font-size:19pt !important;font-weight:900 !important;color:#000000 !important;text-align:left !important;padding-left:6px !important;margin-bottom:4px !important;line-height:1.1 !important}</style>`);
+document.head.insertAdjacentHTML("beforeend",`<style>#chantModal .dz-box,#chantModal .dz-box *{color:#FFFFFF !important;opacity:1 !important}</style>`);
+document.querySelectorAll("#chantModal .dz-box div").forEach(d=>d.style.setProperty("color","#FFFFFF","important"));
+document.head.insertAdjacentHTML("beforeend",`<style>#chantModal .btn-gen{margin-top:61px !important}</style>`);
+document.head.insertAdjacentHTML("beforeend",`<style>#chantModal .btn-gen{transform:translateY(-35px) !important}</style>`);
 </script>
