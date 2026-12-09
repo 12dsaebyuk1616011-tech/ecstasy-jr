@@ -378,4 +378,32 @@ openChantStudio = function(e, i){
   const it = getVault()[i];
   if(it && !it.chantDir) el("studioChantDir").value = NKPST_PHONETIC_RULE;
 };
+document.head.insertAdjacentHTML("beforeend",`<style>.main-4159{grid-template-columns:calc(41% + 72px) calc(59% - 72px - 18px) !important}@media(max-width:980px){.main-4159{grid-template-columns:1fr !important}}</style>`);
+document.head.insertAdjacentHTML("beforeend",`<style>#chantBody .dz-box{min-height:200px !important;display:flex !important;flex-direction:column;justify-content:center;align-items:center}#chantPhoneticsBox{height:364px !important}</style>`);
+
+document.head.insertAdjacentHTML("beforeend",`<style>.st,#nowPlaying,#chantBody .sh span{font-size:18pt !important;line-height:1.25 !important}.left-col .sh{margin-bottom:12px !important;align-items:center !important}#chantBody .sh{margin-bottom:12px !important;align-items:center !important}.sh.collapsed{margin-bottom:0 !important}</style>`);
+document.querySelectorAll(".st").forEach(el=>{if(el.textContent.includes("Chant Title"))el.textContent="Chant Title";});
+document.head.insertAdjacentHTML("beforeend",`<style>.st,#nowPlaying,#chantBody .sh span{font-size:18pt !important;line-height:1.1 !important}.left-col .sh,#chantBody .sh{margin-bottom:8px !important;align-items:center !important}.sh.collapsed{margin-bottom:0 !important}#chantPhoneticsBox{margin-top:0 !important}</style>`);
+document.querySelectorAll("#chantBody .sh span").forEach(el=>{if(el.textContent.includes("Chant Phonetics"))el.textContent="Chant Phonetics";});
+document.head.insertAdjacentHTML("beforeend",`<style>.t21{font-size:21pt !important;line-height:1.05 !important;margin:0 !important;padding:0 !important}.sh-tight{margin-bottom:4px !important;min-height:0 !important;padding-bottom:0 !important}#chantPhoneticsBox{margin-top:0 !important}</style>`);
+document.querySelectorAll(".st,#chantBody .sh span").forEach(el=>{const t=el.textContent.trim();if(["Song Title","Chant Title","Chant Phonetics","Vocal Gender"].includes(t)){el.classList.add("t21");if(t!=="Vocal Gender")el.closest(".sh").classList.add("sh-tight");}});
+
+document.head.insertAdjacentHTML("beforeend",`<style>.t21{font-size:21pt !important;line-height:1.05 !important}.t22{font-size:22pt !important;line-height:1 !important;margin:0 !important;padding:0 !important}.sh-hug{margin-bottom:2px !important;padding-bottom:0 !important;align-items:flex-end !important}#chantPhoneticsBox,#lyricsBox,#promptBox{margin-top:0 !important}</style>`);
+document.querySelectorAll(".st,#chantBody .sh span").forEach(el=>{const t=el.textContent.trim();if(t.includes("Track Library"))el.classList.add("t21");if(["Song Title","Chant Phonetics","Lyrics & Metatags","Style Prompt"].includes(t)){el.classList.add("t22");if(t!=="Song Title")el.closest(".sh").classList.add("sh-hug");}});
+
+document.head.insertAdjacentHTML("beforeend",`<style>#chantBody > div:last-child{margin-top:18px !important}#chantBody .sh{margin-bottom:-2px !important;padding-bottom:0 !important;align-items:flex-end !important}#chantTitleFix{font-size:23pt !important;font-weight:900 !important;color:#000000 !important;line-height:1 !important;display:inline-block !important;margin:0 !important}#chantPhoneticsBox{margin-top:0 !important}</style>`);
+document.querySelectorAll("#chantBody .sh span").forEach(el=>{if(el.textContent.includes("Chant Phonetics")){el.id="chantTitleFix";el.textContent="Chant Phonetics";}});
+document.head.insertAdjacentHTML("beforeend",`<style>#chantBody .sh{margin-bottom:4px !important}#chantTitleFix{font-size:22pt !important;line-height:1.05 !important}</style>`);
+document.querySelectorAll("#chantBody .sh span,#chantTitleFix").forEach(el=>{const h=document.createElement("h2");h.className="st t22";h.style.cssText="font-size:22.5pt !important;font-weight:900 !important;color:#000000 !important;margin:0 !important;line-height:1.05 !important";h.textContent="Chant Phonetics";el.replaceWith(h);});
+
+document.querySelectorAll("#chantBody .sh h2").forEach(h=>h.style.setProperty("font-size","22pt","important"));
+document.querySelectorAll("#chantBody .sh h2").forEach(h=>h.style.setProperty("font-size","21.5pt","important"));
+document.querySelectorAll(".st").forEach(h=>{if(h.textContent.trim()==="Chant Title"){h.style.setProperty("font-size","22.5pt","important");h.closest(".sh").style.setProperty("margin-bottom","1px","important");}});
+
+document.querySelectorAll(".st").forEach(h=>{const t=h.textContent.trim();if(t==="Song Title")h.style.setProperty("font-size","23pt","important");if(t==="Chant Title"){h.style.setProperty("transform","translateY(-1px)","important");h.closest(".sh").style.setProperty("margin-bottom","2px","important");}});
+
+document.querySelectorAll(".st").forEach(h=>{if(h.textContent.trim()==="Song Title")h.innerHTML=`<span style="font-size:26pt !important;line-height:1 !important">S</span>ong Title`;});
+document.querySelectorAll(".st").forEach(h=>{if(h.textContent.trim()==="Song Title")h.innerHTML=`<span style="font-size:29pt !important;line-height:1 !important">S</span>ong Title`;});
+document.querySelectorAll(".st").forEach(h=>{if(h.textContent.includes("Track Library"))h.innerHTML=`<span style="font-size:27pt !important;line-height:1 !important">T</span>rack Library ♥ 음원 보관함`;});
+document.querySelectorAll(".st").forEach(h=>{if(h.textContent.includes("Track Library"))h.innerHTML=`<span style="font-size:27pt !important;line-height:1 !important;letter-spacing:-3.5px !important;display:inline-block">T</span>rack Library ♥ 음원 보관함`;});
 </script>
