@@ -24,24 +24,28 @@ h1{margin:0;font-size:26px;font-weight:900;color:var(--em);text-shadow:0 0 12px 
 input[type="text"],input[type="password"],textarea{width:100%;background:var(--box);color:#FFFFFF !important;border:2px solid var(--em);border-radius:12px;padding:11px 13px;font-size:16px;font-weight:700;font-family:inherit;outline:none}
 input::placeholder,textarea::placeholder{color:#FFFFFF !important;opacity:1 !important;font-weight:700}
 
-/* [Lyrics Box & Style Prompt Box 상시 노출 발광 에메랄드 스크롤바] */
+/* [상시 노출 발광 에메랄드 커스텀 스크롤바] */
 textarea{line-height:1.6;resize:vertical;overflow-y:scroll !important;scrollbar-width:auto;scrollbar-color:#00E5D6 #15051a}
 textarea::-webkit-scrollbar{width:14px}
 textarea::-webkit-scrollbar-track{background:#15051a;border-radius:0 10px 10px 0;border-left:1.5px solid #00E5D6}
 textarea::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#29f5e7,#00b8ac);border-radius:8px;border:2px solid #15051a}
 #lyricsBox{height:672px}
 #promptBox{height:340px}
+#chantPhoneticsBox{height:220px;margin-top:10px}
 
-.dz-box{border:3px dashed var(--em);background:var(--box);border-radius:12px;padding:28px 16px;text-align:center;cursor:pointer;color:#FFFFFF;margin-top:10px}
+.dz-box{border:3px dashed var(--em);background:var(--box);border-radius:12px;padding:22px 16px;text-align:center;cursor:pointer;color:#FFFFFF;margin-top:10px}
 .g-btn{padding:7px 16px;border-radius:10px;border:2px solid var(--em);background:var(--box);color:#FFFFFF;font-weight:800;font-size:15px;cursor:pointer}
 .g-btn.on{background:linear-gradient(145deg,#29f5e7,#00b8ac);color:#000000 !important;font-weight:900}
+
+/* [오른쪽 패널: 바닥까지 100% 닿는 Infinity Scroll] */
 .right-col{display:flex;flex-direction:column}
-.right-col .cd{flex:1;display:flex;flex-direction:column;margin-bottom:0}
-.vault-list{flex:1;min-height:1100px;max-height:1320px;overflow-y:scroll !important;display:flex;flex-direction:column;gap:12px;padding-right:6px;scrollbar-color:#00E5D6 #15051a}
+.right-col .cd{flex:1;display:flex;flex-direction:column;margin-bottom:0;height:100%}
+.vault-list{flex:1 1 auto;height:100%;min-height:100%;max-height:none;overflow-y:scroll !important;display:flex;flex-direction:column;gap:12px;padding-right:6px;scrollbar-width:auto;scrollbar-color:#00E5D6 #15051a}
 .vault-list::-webkit-scrollbar{width:14px}
-.vault-list::-webkit-scrollbar-track{background:#15051a;border-radius:8px;border:1px solid #00E5D6}
+.vault-list::-webkit-scrollbar-track{background:#15051a;border-radius:8px;border:1.5px solid #00E5D6}
 .vault-list::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#29f5e7,#00b8ac);border-radius:8px;border:2px solid #15051a}
-.v-item{position:relative;display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:center;background:var(--box);border:2px solid var(--em);border-radius:14px;padding:10px 12px;color:#FFFFFF !important;font-weight:700;cursor:pointer}
+
+.v-item{position:relative;display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:center;background:var(--box);border:2px solid var(--em);border-radius:14px;padding:10px 12px;color:#FFFFFF !important;font-weight:700;cursor:pointer;flex-shrink:0}
 .art-box{position:relative;width:96px;height:96px;aspect-ratio:1/1;border-radius:12px;border:2px solid var(--em);overflow:hidden;display:flex;align-items:center;justify-content:center;box-shadow:0 0 14px rgba(0,229,214,.45)}
 .art-play{position:relative;z-index:2;width:36px;height:36px;border-radius:50%;background:rgba(0,0,0,0.78);border:2px solid var(--em);color:var(--em);font-size:14px;font-weight:900;display:flex;align-items:center;justify-content:center;cursor:pointer;padding-left:2px}
 .art-dur{position:absolute;bottom:4px;right:5px;z-index:3;background:rgba(0,0,0,0.82);color:var(--em);border:1px solid var(--em);border-radius:5px;padding:1px 5px;font-size:11px;font-weight:900;font-family:monospace}
@@ -118,8 +122,7 @@ textarea::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#29f5e7,#00b
       <div style="font-size:11px;color:#FFFFFF;font-weight:700">300곡 ~ 500곡 Available</div>
     </div>
   </header>
-
-  <div class="main-4159">
+<div class="main-4159">
     <div class="left-col">
       <!-- 1. Song Title -->
       <div class="cd">
@@ -127,18 +130,25 @@ textarea::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#29f5e7,#00b
         <input type="text" id="songTitle" oninput="autoSave()" placeholder="Enter Song Title..." />
       </div>
 
-      <!-- 2. Chant Title + Upload Chant Phonetics (∨ / ∧ 접기·펼치기) -->
+      <!-- 2. Chant Title + Upload Chant Phonetics + Chant Phonetics Box -->
       <div class="cd">
         <div class="sh">
           <h2 class="st">Chant Title · Upload Chant Phonetics</h2>
           <button class="acc-btn" id="btnAccChant" onclick="toggleAcc('chantBody','btnAccChant')">∨</button>
         </div>
-        <input type="text" id="chantTitle" oninput="autoSave()" placeholder="Enter Soul Chant Title..." />
+        <input type="text" id="chantTitle" oninput="autoSave()" placeholder="Enter Soul Chant Title (e.g., 움 마테 파데온)..." />
         <div id="chantBody" style="display:none">
           <div class="dz-box" onclick="el('chantFileInp').click()" ondragover="event.preventDefault()" ondrop="dropMainChant(event)">
             <div style="font-size:16px;font-weight:900;color:var(--em)">DRAG &amp; DROP CHANT PHONETICS AUDIO HERE</div>
             <div id="mainChantLbl" style="font-size:13px;margin-top:4px">(Click or Drop .WAV / .M4A / .MP3)</div>
             <input type="file" id="chantFileInp" accept="audio/*" style="display:none" onchange="pickMainChant(this.files[0])" />
+          </div>
+          <div style="margin-top:12px">
+            <div class="sh" style="margin-bottom:4px">
+              <span style="font-size:16px;font-weight:900;color:#000000">Chant Phonetics (Hybrid Korean + " V/Z Notation)</span>
+              <button class="btn" onclick="copyBox('chantPhoneticsBox','Chant Phonetics')">Copy</button>
+            </div>
+            <textarea id="chantPhoneticsBox" oninput="autoSave()" placeholder='예: 움 마테 파데온 · 바"(Va) 뱌"(Vha) 버"(V+ㅓ) 병"(Vyung) 벗"(V+ㅓㅅ) 지"(Z) 질"(Zil) 졸"(Zor) 쟐"(Zhal) 징"(Zing)...'></textarea>
           </div>
         </div>
       </div>
@@ -148,7 +158,9 @@ textarea::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#29f5e7,#00b
         <div class="sh" id="shLyrics">
           <h2 class="st">Lyrics &amp; Metatags</h2>
           <div class="rw">
-            <button class="btn" onclick="copyBox('lyricsBox','Lyrics')">Copy</button>
+            <button class="btn"
+
+  onclick="copyBox('lyricsBox','Lyrics')">Copy</button>
             <button class="acc-btn" id="btnAccLyrics" onclick="toggleAcc('lyricsBody','btnAccLyrics','shLyrics')">∧</button>
           </div>
         </div>
@@ -344,4 +356,7 @@ function renderVault(){
   el("vaultList").innerHTML=list.map((x,i)=>`<div class="v-item" onclick="editSong(${i})" ondragover="event.preventDefault()" ondrop="dropAudioOnCard(event,${i})"><div class="art-box">${x.imageUrl?`<img src="${x.imageUrl}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"/>`:makeSongArt(x.title,x.prompt||"")}<button class="art-play" onclick="playCard(event,${i})">▶</button><span class="art-dur">${x.duration||"3:33"}</span></div><div style="min-width:0;height:96px;display:flex;flex-direction:column;justify-content:space-between"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px"><div style="font-size:16px;font-weight:900;color:#FFFFFF;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${x.title}</div><div style="font-size:12px;font-weight:700;color:#00E5D6;white-space:nowrap;flex-shrink:0">${x.date}</div></div><div style="display:flex;justify-content:flex-end;align-items:center"><button class="dots-btn" onclick="toggleMenu(event,${i})">⋮</button></div><div style="display:flex;align-items:center;gap:10px"><button onclick="trainSignal(event,${i},'song')" style="background:${x.likedSong?'#00E5D6':'#15051a'};color:${x.likedSong?'#000000':'#FFFFFF'};border:1.5px solid #00E5D6;border-radius:8px;padding:3px 10px;font-size:13px;font-weight:900;cursor:pointer">👍</button><button onclick="trainSignal(event,${i},'phonetics')" style="background:#15051a;color:#00E5D6;border:1.5px solid #00E5D6;border-radius:8px;padding:3px 10px;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap">Edit Chant Phonetics</button><button onclick="trainSignal(event,${i},'graphic')" style="background:${x.likedArt?'#00E5D6':'#15051a'};color:${x.likedArt?'#000000':'#FFFFFF'};border:1.5px solid #00E5D6;border-radius:8px;padding:3px 10px;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap">🩷Graphic</button></div></div><div id="dd_${i}" class="dd-menu" onclick="event.stopPropagation()"><button class="dd-item" onclick="closeAllMenus();loadLocalAudio(${i})">📂 Load Audio File</button><button class="dd-item" onclick="closeAllMenus();delSong(${i})">Delete</button><button class="dd-item" onclick="closeAllMenus();editSong(${i})">Edit</button><button class="dd-item" onclick="closeAllMenus();exportWav(${i},16)">Export 16-bit WAV</button><button class="dd-item" onclick="closeAllMenus();exportWav(${i},24)">Export 24-bit WAV</button><button class="dd-item" onclick="closeAllMenus();exportArtJpeg(${i})">1024×1024 JPEG</button></div></div>`).join("");
 }
 renderVault();
+
+const _origAutoSave=autoSave;autoSave=function(){_origAutoSave();setTimeout(()=>{const cp=el("chantPhoneticsBox")?.value||"",ft=el("songTitle").value.trim()||"Untitled Track",l=getVault(),i=l.findIndex(x=>x.title===ft);if(i>=0&&l[i].chantLyrics!==cp){l[i].chantLyrics=cp;localStorage.setItem(KEY,JSON.stringify(l));}},550);};
+const _origEditSong=editSong;editSong=function(i){_origEditSong(i);const it=getVault()[i];if(it&&el("chantPhoneticsBox"))el("chantPhoneticsBox").value=it.chantLyrics||"";};
 </script>
