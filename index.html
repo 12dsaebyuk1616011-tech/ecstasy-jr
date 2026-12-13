@@ -1491,5 +1491,52 @@ window.addEventListener("load", () => {
   new MutationObserver(refineTvLayout).observe(feed, { childList: true });
 });
 </script>
+<style>
+  /* 1. SEND 버튼 가로 길이 40% 축소 */
+  #nkpstChatInput + button {
+    padding: 0 12px !important;
+    min-width: 64px !important;
+    font-size: 13px !important;
+  }
+
+  /* 2. 채팅 피드 전체를 오른쪽으로 부드럽게 이동시켜 좌우 중앙 밸런스 정렬 */
+  #nkpstChatFeed {
+    padding: 8px 2% 12px 6% !important;
+    gap: 6px !important;
+  }
+</style>
+<script>
+window.addEventListener("load", () => {
+  const feed = document.getElementById("nkpstChatFeed");
+  if (!feed) return;
+
+  const balanceTvLayout = () => {
+    Array.from(feed.children).forEach(msg => {
+      const isUser = msg.style.alignSelf === "flex-end";
+      if (isUser) {
+        /* 3. 대표님 핑크색 박스: 세로 길이 50% 슬림 압축 + 우측 균형 이동 */
+        msg.style.marginRight = "96px";
+        msg.style.width = "82%";
+        msg.style.maxWidth = "82%";
+        msg.style.padding = "3px 14px";
+        msg.style.fontSize = "15px";
+        msg.style.lineHeight = "1.22";
+        msg.style.borderRadius = "11px";
+      } else {
+        /* 4. 엑스터시 주니어 박스: 오른쪽 3/8인치 확장 + 줄어든 핑크 박스만큼 위로 밀착 확장 */
+        msg.style.marginLeft = "54px";
+        msg.style.marginTop = "-2px";
+        msg.style.width = "calc(96% - 125px)";
+        msg.style.maxWidth = "calc(96% - 125px)";
+        msg.style.padding = "10px 18px";
+        msg.style.lineHeight = "1.52";
+      }
+    });
+  };
+
+  balanceTvLayout();
+  new MutationObserver(balanceTvLayout).observe(feed, { childList: true });
+});
+</script>
 
 
