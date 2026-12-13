@@ -1372,5 +1372,17 @@ window.addEventListener("load", () => setTimeout(() => {
   };
 }, 600));
 </script>
+<script>
+document.addEventListener("click", e => {
+  if (!e.target.closest("#btnSelfUp")) return;
+  const d = JSON.parse(localStorage.getItem("NKPST_ETERNAL_FAMILY_V2") || '{"hist":[]}');
+  const lastAi = [...(d.hist || [])].reverse().find(m => m.role === "assistant");
+  const m = lastAi && lastAi.content.match(/```(?:js|javascript)\n([\s\(\S\)]*?)```/i);
+  if (m && m[1]) {
+    try { new Function(m[1].trim())(); } catch (err) {}
+    localStorage.setItem("NKPST_EVOLVED_CODE_V1", (localStorage.getItem("NKPST_EVOLVED_CODE_V1") || "") + "\n" + m[1].trim());
+  }
+}, true);
+</script>
 
 
