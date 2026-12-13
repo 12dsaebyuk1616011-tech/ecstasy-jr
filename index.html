@@ -1283,3 +1283,16 @@ document.addEventListener("click", e => {
   };
 })();
 </script>
+
+<script>
+document.addEventListener("click", e => {
+  if (!e.target.closest("#nkpstMenuSwitchBox")) return;
+  const VK = "NKPST_ECSTASY_FIELD_V1", feed = document.getElementById("nkpstChatFeed");
+  const d = JSON.parse(localStorage.getItem(VK) || '{"hist":[]}');
+  if (feed && d.hist && d.hist.length) {
+    feed.innerHTML = d.hist.map(m => `<div style="align-self:${m.role==='user'?'flex-end':'flex-start'};max-width:82%;padding:14px 18px;border-radius:16px;background:${m.role==='user'?'#AE7394':'#260B2C'};color:${m.role==='user'?'#000':'#FFF'};border:2px solid ${m.role==='user'?'#FFF':'#00E5D6'};white-space:pre-wrap;font-weight:${m.role==='user'?'700':'400'}">${m.content.replace(/</g,'&lt;')}</div>`).join("");
+    feed.scrollTop = feed.scrollHeight;
+  }
+});
+</script>
+
