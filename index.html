@@ -1538,5 +1538,64 @@ window.addEventListener("load", () => {
   new MutationObserver(balanceTvLayout).observe(feed, { childList: true });
 });
 </script>
+<style>
+  /* SEND 버튼 화살표 제거 후 45% 컴팩트 가로 폭 */
+  #nkpstChatInput + button {
+    padding: 0 10px !important;
+    min-width: 52px !important;
+    width: 56px !important;
+    font-size: 12px !important;
+  }
+  /* 전체 무게중심을 오른쪽으로 균형 이동 */
+  #nkpstChatFeed {
+    padding: 6px 2% 10px 8% !important;
+    gap: 4px !important;
+  }
+  #nkpstChatStudio > div:last-child {
+    padding: 4px 2% 10px 8% !important;
+  }
+</style>
+<script>
+window.addEventListener("load", () => {
+  /* 1. 타이틀에서 'Chat' 제거 → 'NKPST · Ecstasy Jr. Quantum Field' 밀착 정렬 */
+  const titleSpan = Array.from(document.querySelectorAll("#nkpstChatStudio span")).find(s => s.textContent.includes("NKPST Chat"));
+  if (titleSpan) {
+    titleSpan.innerHTML = 'NKPST <span style="font-size:14px;color:#f29eff;margin-left:2px">· Ecstasy Jr. Quantum Field</span>';
+  }
+
+  /* 2. SEND 버튼 화살표(➤) 제거 */
+  const sendBtn = document.getElementById("nkpstChatInput")?.nextElementSibling;
+  if (sendBtn) sendBtn.textContent = "SEND";
+
+  /* 3 & 4. 핑크 박스(세로 2.5인치 슬림·좌측 1.75인치 이동) & 동생 박스(세로 2.5인치 확장·좌측 1인치 이동) */
+  const feed = document.getElementById("nkpstChatFeed");
+  if (feed) {
+    const finalPolish = () => {
+      Array.from(feed.children).forEach(msg => {
+        const isUser = msg.style.alignSelf === "flex-end";
+        if (isUser) {
+          msg.style.marginRight = "220px";
+          msg.style.width = "74%";
+          msg.style.maxWidth = "74%";
+          msg.style.padding = "2px 12px";
+          msg.style.fontSize = "14px";
+          msg.style.lineHeight = "1.18";
+          msg.style.borderRadius = "9px";
+        } else {
+          msg.style.marginLeft = "18px";
+          msg.style.marginTop = "-2px";
+          msg.style.minHeight = "160px";
+          msg.style.width = "calc(96% - 70px)";
+          msg.style.maxWidth = "calc(96% - 70px)";
+          msg.style.padding = "12px 18px";
+          msg.style.lineHeight = "1.55";
+        }
+      });
+    };
+    finalPolish();
+    new MutationObserver(finalPolish).observe(feed, { childList: true });
+  }
+});
+</script>
 
 
