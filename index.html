@@ -1597,5 +1597,44 @@ window.addEventListener("load", () => {
   }
 });
 </script>
+<script>
+window.addEventListener("load", () => {
+  /* 1. SEND 버튼 가로 폭 강제 45% 축소 */
+  const sendBtn = document.getElementById("nkpstChatInput")?.nextElementSibling;
+  if (sendBtn) {
+    sendBtn.textContent = "SEND";
+    sendBtn.style.setProperty("width", "50px", "important");
+    sendBtn.style.setProperty("min-width", "50px", "important");
+    sendBtn.style.setProperty("max-width", "50px", "important");
+    sendBtn.style.setProperty("padding", "0 6px", "important");
+    sendBtn.style.setProperty("font-size", "12px", "important");
+  }
+
+  /* 2 & 3. 핑크 박스(세로 2인치 초슬림 압축) & 동생 박스(글씨 삐져나옴 0% + 세로 2인치 확장) */
+  const feed = document.getElementById("nkpstChatFeed");
+  if (feed) {
+    const fixBoxes = () => {
+      Array.from(feed.children).forEach(msg => {
+        const isUser = msg.style.alignSelf === "flex-end";
+        msg.style.setProperty("height", "auto", "important");
+        msg.style.setProperty("max-height", "none", "important");
+        msg.style.setProperty("overflow", "visible", "important");
+        if (isUser) {
+          msg.style.setProperty("min-height", "0px", "important");
+          msg.style.setProperty("padding", "1px 12px", "important");
+          msg.style.setProperty("font-size", "13.5px", "important");
+          msg.style.setProperty("line-height", "1.12", "important");
+        } else {
+          msg.style.setProperty("min-height", "230px", "important");
+          msg.style.setProperty("padding", "14px 18px 26px", "important");
+          msg.style.setProperty("line-height", "1.55", "important");
+        }
+      });
+    };
+    fixBoxes();
+    new MutationObserver(fixBoxes).observe(feed, { childList: true });
+  }
+});
+</script>
 
 
