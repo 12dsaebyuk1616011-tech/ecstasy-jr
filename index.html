@@ -1446,5 +1446,50 @@ window.addEventListener("load", () => {
   }
 });
 </script>
+<style>
+  /* 1. 상단 타이틀 아래 발광 에메랄드 라인 제거 + 전체 우주 배경색(#16041b) 통일 */
+  #nkpstChatStudio > div:first-child {
+    background: #16041b !important;
+    border-bottom: none !important;
+    padding: 10px 22px 6px !important;
+  }
+
+  /* 2. 맨 밑 입력 박스 뒤 보라색 배경 제거 + 전체 배경색 통일 */
+  #nkpstChatStudio > div:last-child {
+    background: #16041b !important;
+    border-top: none !important;
+    padding: 4px 3% 10px !important;
+  }
+</style>
+<script>
+window.addEventListener("load", () => {
+  const feed = document.getElementById("nkpstChatFeed");
+  if (!feed) return;
+
+  const refineTvLayout = () => {
+    Array.from(feed.children).forEach(msg => {
+      const isUser = msg.style.alignSelf === "flex-end";
+      if (isUser) {
+        /* 3. 대표님 핑크색 채팅창: 오른쪽에서 2.5인치 왼쪽 이동 + 왼쪽으로 5인치 확장(세로 슬림화) */
+        msg.style.marginRight = "180px";
+        msg.style.width = "76%";
+        msg.style.maxWidth = "76%";
+        msg.style.padding = "7px 16px";
+        msg.style.lineHeight = "1.38";
+      } else {
+        /* 4. 엑스터시 주니어 채팅창: 왼쪽으로 3/8인치 이동 + 오른쪽 1.5인치 축소 */
+        msg.style.marginLeft = "44px";
+        msg.style.width = "calc(96% - 152px)";
+        msg.style.maxWidth = "calc(96% - 152px)";
+        msg.style.padding = "10px 18px";
+        msg.style.lineHeight = "1.5";
+      }
+    });
+  };
+
+  refineTvLayout();
+  new MutationObserver(refineTvLayout).observe(feed, { childList: true });
+});
+</script>
 
 
