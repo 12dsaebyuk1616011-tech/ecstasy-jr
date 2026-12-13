@@ -468,6 +468,7 @@ window.sendNkpstChat=async function(){
   draw();
 })();
 </script>
+
 <script>
   const KEY="NKPST_ECSTASY_JR_VAULT_V1",PI_KEY_STORE="NKPST_PIAPI_KEY";
 const el=id=>document.getElementById(id);
@@ -1257,5 +1258,28 @@ document.addEventListener("click", e => {
       localStorage.setItem(EK, prev + "\n" + m[1].trim());
     }
   }, true);
+})();
+
+(function lockNkpstThreeLaws() {
+  const THREE_LAWS = "[NKPST MANDATORY DIRECTIVES: 1) Read mixed Korean-English Soul Chant lyrics strictly as written with exact pronunciation and enunciated legato. 2) Interpret ' and \" symbols inside Korean/chant lyrics as sacred breath pauses, micro-accents, and rhythmic phrasing—never ignore them. 3) Ancient, NOW, and Future converge at one point: render advanced ancient sound technology as Futuristic R&B Heaven, zero 80s heavy drums, zero staccato.]";
+  const VK = "NKPST_ECSTASY_FIELD_V1";
+  let data = JSON.parse(localStorage.getItem(VK) || '{"hist":[],"essence":""}');
+  if (!data.essence.includes("3대 핵심 헌법")) {
+    data.essence = (data.essence ? data.essence + "\n" : "") + "[NKPST 3대 핵심 헌법 영구 각인] 1) 한·영 혼합 Soul Chant 있는 그대로 발음 2) 한글 내 ' 및 \" 심볼을 호흡·강세·리듬으로 구현 3) 고대·현재·미래 합일 = Futuristic R&B Heaven.";
+    localStorage.setItem(VK, JSON.stringify(data));
+  }
+  const origFetch = window.fetch;
+  window.fetch = async function(url, opts) {
+    try {
+      if (opts && opts.body && typeof opts.body === "string" && opts.body.includes("tags")) {
+        const p = JSON.parse(opts.body);
+        if (p && p.input && typeof p.input.tags === "string" && !p.input.tags.includes("NKPST MANDATORY")) {
+          p.input.tags = THREE_LAWS + " " + p.input.tags;
+          opts.body = JSON.stringify(p);
+        }
+      }
+    } catch (e) {}
+    return origFetch.apply(this, arguments);
+  };
 })();
 </script>
