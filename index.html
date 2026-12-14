@@ -1773,4 +1773,74 @@ function wrapInputAndSend() {
 window.addEventListener("load", () => setTimeout(wrapInputAndSend, 300));
 document.addEventListener("click", () => setTimeout(wrapInputAndSend, 100));
 </script>
+<style>
+  /* 1. 짧은 글일 때 말풍선 높이가 즉시 줄어들어 아래 박스가 위로 올라가도록 강제 잠금 해제 */
+  #nkpstChatFeed > div {
+    min-height: 0px !important;
+    height: auto !important;
+  }
+
+  /* 2. Upload / Draw 버튼: 세로로 찌그러짐 & 글씨 삐져나옴 완전 차단 (가로 한 줄 고정) */
+  #nkpstVisBtn, #nkpstArtBtn {
+    white-space: nowrap !important;
+    width: auto !important;
+    min-width: fit-content !important;
+    height: 30px !important;
+    line-height: 1 !important;
+    padding: 0 12px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex-shrink: 0 !important;
+  }
+</style>
+<script>
+(() => {
+  /* 1. 이중으로 겹친 입력 박스 껍데기 제거 → 깔끔한 단일 통합 박스 1개로 정리 */
+  const inp = document.getElementById("nkpstChatInput");
+  const shell = document.getElementById("nkpstUnifiedInputShell");
+  const leftBar = document.getElementById("nkpstInsideLeftBar");
+  if (inp && shell) {
+    const outerWrap = shell.parentElement;
+    const sendBtn = shell.querySelector("button");
+    /* 바깥쪽 이중 테두리 제거하고 단일 통합 박스(shell)만 남김 */
+    if (outerWrap && outerWrap.id !== "nkpstChatStudio" && outerWrap.style.border) {
+      outerWrap.style.border = "none";
+      outerWrap.style.background = "transparent";
+      outerWrap.style.padding = "0";
+    }
+    /* 입력창+SEND 윗줄, 버튼 바 아랫줄로 깔끔하게 한 박스 안에 정렬 */
+    shell.style.flexDirection = "column";
+    shell.style.alignItems = "stretch";
+    shell.style.padding = "6px 8px 8px 14px";
+
+    let topRow = document.getElementById("nkpstInputTopRow");
+    if (!topRow) {
+      topRow = document.createElement("div");
+      topRow.id = "nkpstInputTopRow";
+      topRow.style.cssText = "display:flex;align-items:center;gap:8px;width:100%";
+      shell.prepend(topRow);
+    }
+    topRow.appendChild(inp);
+    if (sendBtn) topRow.appendChild(sendBtn);
+    if (leftBar) {
+      leftBar.style.padding = "6px 0 0 0";
+      leftBar.style.flexWrap = "nowrap";
+      shell.appendChild(leftBar);
+    }
+  }
+
+  /* 2. 구형 코드가 덮어씌운 minHeight 인라인 속성 즉시 제거 */
+  const cleanHeights = () => {
+    const feed = document.getElementById("nkpstChatFeed");
+    if (!feed) return;
+    Array.from(feed.children).forEach(msg => {
+      msg.style.setProperty("min-height", "0px", "important");
+      msg.style.setProperty("height", "auto", "important");
+    });
+  };
+  cleanHeights();
+  setTimeout(cleanHeights, 500);
+})();
+</script>
 
