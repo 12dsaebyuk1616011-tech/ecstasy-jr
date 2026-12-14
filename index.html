@@ -2662,3 +2662,17 @@ document.addEventListener("click", () => setTimeout(lockSinglePureBar, 350));
   setTimeout(fixExactAlignment, 1200);
 })();
 </script>
+<script>
+(() => {
+  const TARGETS = ["Song Title", "Chant Title", "Chant Phonetics", "Lyrics & Metatags", "Style Prompt", "Vocal Gender"];
+  const pullLeftSlightly = () => {
+    document.querySelectorAll("h2").forEach(h2 => {
+      if (TARGETS.some(t => (h2.textContent || "").trim().startsWith(t))) {
+        h2.style.setProperty("padding-left", "10px", "important");
+      }
+    });
+  };
+  pullLeftSlightly();
+  setTimeout(pullLeftSlightly, 500);
+})();
+</script>
