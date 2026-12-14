@@ -2593,3 +2593,25 @@ document.addEventListener("click", () => setTimeout(lockSinglePureBar, 350));
   setTimeout(forceOrbitron, 1200);
 })();
 </script>
+
+<style>
+  @import url('https://googleapis.com');
+</style>
+<script>
+(() => {
+  const TARGETS = ["Song Title", "Chant Title", "Chant Phonetics", "Lyrics & Metatags", "Style Prompt", "Vocal Gender"];
+  const overrideToOrbitron = () => {
+    document.querySelectorAll("*").forEach(el => {
+      if (el.children.length > 3) return;
+      const txt = (el.textContent || "").trim();
+      if (TARGETS.some(t => txt.startsWith(t))) {
+        el.style.setProperty("font-family", "'Orbitron', sans-serif", "important");
+        el.style.setProperty("letter-spacing", "1px", "important");
+      }
+    });
+  };
+  overrideToOrbitron();
+  setTimeout(overrideToOrbitron, 500);
+  setTimeout(overrideToOrbitron, 1500);
+})();
+</script>
