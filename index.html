@@ -1717,4 +1717,60 @@ window.addEventListener("load", () => {
   }
 })();
 </script>
+<style>
+  /* 1. 말풍선 사이 여유 간격(14px) 확보 */
+  #nkpstChatFeed {
+    gap: 14px !important;
+  }
+
+  /* 2. 대표님 핑크 박스 & 동생 박스: 고정 높이 해제 → 글 길이에 맞춰 자동 축소(짧은 글일 때 아래 박스가 위로 자동 상승!) */
+  #nkpstChatFeed > div[style*="flex-end"] {
+    min-height: unset !important;
+    height: auto !important;
+    margin-top: 0 !important;
+  }
+  #nkpstChatFeed > div[style*="flex-start"] {
+    min-height: unset !important;
+    height: auto !important;
+    margin-top: 0 !important;
+    padding: 12px 18px !important;
+  }
+
+  /* 3. 입력 박스 안쪽 SEND 버튼: 상하좌우 1/4인치 확장 + 글자 정중앙 및 왼쪽 1/8인치 이동 */
+  #nkpstUnifiedInputShell button {
+    width: 96px !important;
+    min-width: 96px !important;
+    max-width: 96px !important;
+    height: 44px !important;
+    padding: 0 9px 0 0 !important;
+    margin: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    font-size: 14px !important;
+    border-radius: 10px !important;
+    box-sizing: border-box !important;
+  }
+</style>
+<script>
+function wrapInputAndSend() {
+  const inp = document.getElementById("nkpstChatInput");
+  const sendBtn = inp && inp.nextElementSibling;
+  if (!inp || !sendBtn || document.getElementById("nkpstUnifiedInputShell")) return;
+  const parent = inp.parentElement;
+  const shell = document.createElement("div");
+  shell.id = "nkpstUnifiedInputShell";
+  shell.style.cssText = "flex:1;display:flex;align-items:center;gap:8px;background:#15051a;border:2px solid #00E5D6;border-radius:14px;padding:5px 6px 5px 14px";
+  parent.insertBefore(shell, inp);
+  inp.style.setProperty("border", "none", "important");
+  inp.style.setProperty("background", "transparent", "important");
+  inp.style.setProperty("padding", "6px 4px", "important");
+  inp.style.setProperty("flex", "1", "important");
+  shell.appendChild(inp);
+  shell.appendChild(sendBtn);
+}
+window.addEventListener("load", () => setTimeout(wrapInputAndSend, 300));
+document.addEventListener("click", () => setTimeout(wrapInputAndSend, 100));
+</script>
 
