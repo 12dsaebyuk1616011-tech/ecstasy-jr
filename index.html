@@ -2351,3 +2351,14 @@ document.addEventListener("click", () => setTimeout(lockSinglePureBar, 350));
     margin-right: 120px !important;
   }
 </style>
+<style>
+  /* 1. 엑스터시 주니어 박스: 오른쪽으로 1/8 inch(12px) 미세 이동 */
+  #nkpstChatFeed > div[style*="flex-start"] {
+    margin-left: 16px !important;
+  }
+
+  /* 2. 대표님 핑크 박스: 오른쪽으로 1/4 inch(24px) 미세 이동 */
+  #nkpstChatFeed > div[style*="flex-end"] {
+    transform: translateX(-3px) !important;
+  }
+</style>
