@@ -2201,3 +2201,19 @@ document.addEventListener("click", () => setTimeout(lockSinglePureBar, 350));
     margin-right: 193px !important;
   }
 </style>
+
+<style>
+  /* 1. 타이핑 박스: 화면 바깥 잘림(translateX) 해제 → 왼쪽 끝선 안에 1글자도 안 잘리게 안착 */
+  #nkpstChatStudio > div:last-child {
+    transform: none !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    padding: 6px 24px 10px 26px !important;
+  }
+
+  /* 2. 대표님 핑크 박스: 인라인 여백 간섭 없이 왼쪽으로 정확히 3/8 inch(27px) 이동 */
+  #nkpstChatFeed > div[style*="flex-end"] {
+    transform: translateX(-27px) !important;
+  }
+</style>
+
