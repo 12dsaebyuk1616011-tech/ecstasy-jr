@@ -1975,3 +1975,52 @@ setInterval(() => {
     background: #15051a !important;
   }
 </style>
+<style>
+  /* 1. 이중 스크롤바 제거: 채팅창 열렸을 때 뒤쪽 배경 스크롤 잠금 → 오른쪽 스크롤바 1개만 유지 */
+  body:has(#nkpstChatStudio[style*="flex"]) {
+    overflow: hidden !important;
+  }
+
+  /* 2. 입력창(textarea) 내부 브라우저 기본 스크롤바·3D 테두리 완전 제거 → 진짜 1겹 단일 박스 완성 */
+  #nkpstChatInput {
+    overflow: hidden !important;
+    appearance: none !important;
+    -webkit-appearance: none !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    outline: none !important;
+    background: transparent !important;
+  }
+</style>
+<script>
+setInterval(() => {
+  const feed = document.getElementById("nkpstChatFeed");
+  if (!feed) return;
+  Array.from(feed.children).forEach(msg => {
+    const isUser = msg.style.alignSelf === "flex-end";
+    if (isUser && !msg.querySelector(".nkpst-pink-toggle")) {
+      msg.style.position = "relative";
+      msg.style.paddingRight = "36px";
+      const btn = document.createElement("button");
+      btn.className = "nkpst-pink-toggle";
+      btn.textContent = "∨";
+      btn.title = "펼치기 / 접기";
+      btn.style.cssText = "position:absolute;top:4px;right:8px;background:rgba(0,0,0,0.25);color:#000;border:1px solid #000;border-radius:6px;padding:0 6px;font-size:12px;font-weight:900;cursor:pointer;line-height:1.4";
+      let collapsed = false;
+      btn.onclick = () => {
+        collapsed = !collapsed;
+        if (collapsed) {
+          msg.style.maxHeight = "34px";
+          msg.style.overflow = "hidden";
+          btn.textContent = "∧";
+        } else {
+          msg.style.maxHeight = "none";
+          msg.style.overflow = "visible";
+          btn.textContent = "∨";
+        }
+      };
+      msg.appendChild(btn);
+    }
+  });
+}, 400);
+</script>
