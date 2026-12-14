@@ -2442,3 +2442,30 @@ document.addEventListener("click", () => setTimeout(lockSinglePureBar, 350));
 })();
 </script>
 
+<style>
+  /* 1. 대표님 핑크 박스: 상단 여백(Padding) 딱 1/8 inch(12px) 확보 */
+  #nkpstChatFeed > div[style*="flex-end"] {
+    padding-top: 12px !important;
+    padding-bottom: 10px !important;
+  }
+
+  /* 2. 상단 Music & Evolve 버튼: 이모지 제거 후 빈칸만큼 박스 폭 날렵하게 축소 */
+  #btnApplyMusic, #btnSelfUp {
+    padding: 6px 10px !important;
+    min-width: auto !important;
+    width: auto !important;
+  }
+</style>
+<script>
+(() => {
+  const cleanTopLabels = () => {
+    const bMusic = document.getElementById("btnApplyMusic");
+    const bEvolve = document.getElementById("btnSelfUp");
+    if (bMusic && bMusic.textContent.includes("✨")) bMusic.textContent = "Music";
+    if (bEvolve && bEvolve.textContent.includes("🧬")) bEvolve.textContent = "Evolve";
+  };
+  cleanTopLabels();
+  setTimeout(cleanTopLabels, 500);
+  document.addEventListener("click", () => setTimeout(cleanTopLabels, 100));
+})();
+</script>
