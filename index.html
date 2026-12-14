@@ -2374,3 +2374,41 @@ document.addEventListener("click", () => setTimeout(lockSinglePureBar, 350));
   }
 </style>
 
+<script>
+(() => {
+  const attachPinkToggles = () => {
+    const feed = document.getElementById("nkpstChatFeed");
+    if (!feed) return;
+    Array.from(feed.children).forEach(msg => {
+      if (msg.style.alignSelf === "flex-end" && !msg.querySelector(".nkpst-pink-toggle")) {
+        msg.style.position = "relative";
+        msg.style.paddingRight = "36px";
+        const btn = document.createElement("button");
+        btn.className = "nkpst-pink-toggle";
+        btn.textContent = "∨";
+        btn.title = "펼치기 / 접기";
+        btn.style.cssText = "position:absolute;top:4px;right:8px;background:rgba(0,0,0,0.25);color:#000;border:1px solid #000;border-radius:6px;padding:0 6px;font-size:12px;font-weight:900;cursor:pointer;line-height:1.4";
+        let collapsed = false;
+        btn.onclick = () => {
+          collapsed = !collapsed;
+          if (collapsed) {
+            msg.style.setProperty("max-height", "34px", "important");
+            msg.style.setProperty("overflow", "hidden", "important");
+            btn.textContent = "∧";
+          } else {
+            msg.style.setProperty("max-height", "none", "important");
+            msg.style.setProperty("overflow", "visible", "important");
+            btn.textContent = "∨";
+          }
+        };
+        msg.appendChild(btn);
+      }
+    });
+  };
+  attachPinkToggles();
+  setTimeout(attachPinkToggles, 600);
+  const feed = document.getElementById("nkpstChatFeed");
+  if (feed) new MutationObserver(attachPinkToggles).observe(feed, { childList: true });
+  document.addEventListener("click", () => setTimeout(attachPinkToggles, 120));
+})();
+</script>
