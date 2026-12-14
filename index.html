@@ -2683,3 +2683,14 @@ document.addEventListener("click", () => setTimeout(lockSinglePureBar, 350));
     margin-left: 0px !important;
   }
 </style>
+
+<style>
+  /* 태그 종류(h2, label, div, span) 무관하게 padding-left가 붙은 제목만 정확히 왼쪽으로 3/8 inch 당김 */
+  [style*="padding-left: 16px"],
+  [style*="padding-left: 10px"],
+  [style*="padding-left: 36px"] {
+    padding-left: 2px !important;
+  }
+</style>
+
+
