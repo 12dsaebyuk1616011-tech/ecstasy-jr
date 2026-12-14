@@ -2129,3 +2129,27 @@ setInterval(() => {
   }, 400);
 })();
 </script>
+<script>
+function lockSinglePureBar() {
+  const studio = document.getElementById("nkpstChatStudio");
+  const inp = document.getElementById("nkpstChatInput");
+  if (!studio || !inp) return;
+  const footer = studio.lastElementChild;
+  const sendBtn = Array.from(footer.querySelectorAll("button")).find(b => b.textContent.trim().startsWith("SEND"));
+
+  footer.innerHTML = "";
+  footer.style.cssText = "padding:6px 2% 10px 2%;background:#16041b;border:none;display:flex;align-items:center";
+
+  const pureBar = document.createElement("div");
+  pureBar.id = "nkpstPureBar";
+  pureBar.appendChild(inp);
+  if (sendBtn) {
+    sendBtn.textContent = "SEND";
+    sendBtn.style.cssText = "width:96px;min-width:96px;height:40px;background:linear-gradient(145deg,#cb00fa,#9e00c4);color:#FFF;border:2px solid #f29eff;border-radius:10px;font-family:'Orbitron',sans-serif;font-size:14px;font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center;padding-right:8px;flex-shrink:0";
+    pureBar.appendChild(sendBtn);
+  }
+  footer.appendChild(pureBar);
+}
+setTimeout(lockSinglePureBar, 450);
+document.addEventListener("click", () => setTimeout(lockSinglePureBar, 350));
+</script>
