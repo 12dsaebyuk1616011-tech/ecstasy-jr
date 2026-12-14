@@ -2153,3 +2153,34 @@ function lockSinglePureBar() {
 setTimeout(lockSinglePureBar, 450);
 document.addEventListener("click", () => setTimeout(lockSinglePureBar, 350));
 </script>
+
+<style>
+  /* 1. 바깥쪽 2겹 중복 박스 테두리·배경·여백 100% 투명화 + 왼쪽으로 3/8 inch 강제 이동 */
+  #nkpstChatStudio > div:last-child,
+  #nkpstChatStudio > div:last-child > div,
+  #nkpstPureBar,
+  #nkpstFinalOneBox,
+  #nkpstUnifiedInputShell {
+    border: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    padding-left: 0 !important;
+    margin-left: 0 !important;
+  }
+
+  /* 2. 맨 밑 전체 줄을 왼쪽으로 3/8 inch(27px) 확실하게 이동 */
+  #nkpstChatStudio > div:last-child {
+    padding: 6px 2% 10px 1% !important;
+    transform: translateX(-18px) !important;
+  }
+
+  /* 3. 오직 글자 입력창(#nkpstChatInput) 딱 1개만 깔끔한 1겹 테두리 유지 */
+  #nkpstChatInput {
+    border: 2px solid #00E5D6 !important;
+    background: #15051a !important;
+    border-radius: 12px !important;
+    padding: 6px 14px !important;
+    height: 38px !important;
+    box-shadow: none !important;
+  }
+</style>
