@@ -2638,3 +2638,27 @@ document.addEventListener("click", () => setTimeout(lockSinglePureBar, 350));
 })();
 </script>
 
+<script>
+(() => {
+  const TARGETS = ["Song Title", "Chant Title", "Chant Phonetics", "Lyrics & Metatags", "Style Prompt", "Vocal Gender"];
+  const fixExactAlignment = () => {
+    /* 1. 실수로 밀렸던 모든 div, span, label, button의 padding-left 즉시 원상복구 (박스·버튼 제자리 복귀) */
+    document.querySelectorAll("div, span, label, button").forEach(el => {
+      const txt = (el.textContent || "").trim();
+      if (TARGETS.some(t => txt.startsWith(t))) {
+        el.style.removeProperty("padding-left");
+      }
+    });
+    /* 2. 오직 순수 서브타이틀 제목(h2) 6개만 정확히 3/8"(16px) 이동 */
+    document.querySelectorAll("h2").forEach(h2 => {
+      const txt = (h2.textContent || "").trim();
+      if (TARGETS.some(t => txt.startsWith(t))) {
+        h2.style.setProperty("padding-left", "16px", "important");
+      }
+    });
+  };
+  fixExactAlignment();
+  setTimeout(fixExactAlignment, 500);
+  setTimeout(fixExactAlignment, 1200);
+})();
+</script>
