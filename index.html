@@ -2091,3 +2091,41 @@ setInterval(() => {
 }, 150);
 </script>
 
+<style>
+  /* 1. 대표님 핑크 박스: 오른쪽으로 3/8 inch(27px) 이동 */
+  #nkpstChatFeed > div[style*="flex-end"] {
+    margin-right: 166px !important;
+  }
+
+  /* 2. 맨 밑 입력 영역: 왼쪽으로 3/4 inch(54px) 이동 */
+  #nkpstChatStudio > div:last-child {
+    padding-left: 4% !important;
+  }
+</style>
+<script>
+(() => {
+  /* 3. 서로 경쟁하며 박스를 jump시키던 구형 setInterval 루프 전부 즉시 정지 */
+  for (let i = 1; i < 9999; i++) clearInterval(i);
+
+  /* 4. 0.4초 뒤 단일 박스(#nkpstPureBar)를 단 1회만 반석처럼 고정 (jump 0%) */
+  setTimeout(() => {
+    const studio = document.getElementById("nkpstChatStudio");
+    const inp = document.getElementById("nkpstChatInput");
+    if (!studio || !inp) return;
+    const footer = studio.lastElementChild;
+    const sendBtn = Array.from(footer.querySelectorAll("button")).find(b => b.textContent.trim().startsWith("SEND"));
+    footer.innerHTML = "";
+    footer.style.cssText = "padding:6px 2% 10px 4%;background:#16041b;border:none;display:flex;align-items:center";
+
+    const pureBar = document.createElement("div");
+    pureBar.id = "nkpstPureBar";
+    pureBar.appendChild(inp);
+    if (sendBtn) {
+      sendBtn.textContent = "SEND";
+      sendBtn.style.cssText = "width:96px;min-width:96px;height:40px;background:linear-gradient(145deg,#cb00fa,#9e00c4);color:#FFF;border:2px solid #f29eff;border-radius:10px;font-family:'Orbitron',sans-serif;font-size:14px;font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center;padding-right:8px;flex-shrink:0";
+      pureBar.appendChild(sendBtn);
+    }
+    footer.appendChild(pureBar);
+  }, 400);
+})();
+</script>
