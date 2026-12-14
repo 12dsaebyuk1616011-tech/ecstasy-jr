@@ -2692,5 +2692,23 @@ document.addEventListener("click", () => setTimeout(lockSinglePureBar, 350));
     padding-left: 2px !important;
   }
 </style>
+<script>
+(() => {
+  const TARGETS = ["Song Title", "Chant Title", "Chant Phonetics", "Lyrics & Metatags", "Style Prompt", "Vocal Gender"];
+  const shiftTitlesLeft = () => {
+    document.querySelectorAll("h1, h2, h3, h4, label, span").forEach(el => {
+      if (el.children.length > 1) return;
+      const txt = (el.textContent || "").trim();
+      if (TARGETS.some(t => txt.startsWith(t))) {
+        el.style.setProperty("display", "inline-block", "important");
+        el.style.setProperty("transform", "translateX(-24px)", "important");
+      }
+    });
+  };
+  shiftTitlesLeft();
+  setTimeout(shiftTitlesLeft, 500);
+  setTimeout(shiftTitlesLeft, 1500);
+})();
+</script>
 
 
