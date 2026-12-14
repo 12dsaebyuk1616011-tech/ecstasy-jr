@@ -2711,4 +2711,10 @@ document.addEventListener("click", () => setTimeout(lockSinglePureBar, 350));
 })();
 </script>
 
+<style>
+  /* 방금 왼쪽으로 갔던 6개 제목 글자를 오른쪽으로 정확히 3/16 inch(+14px → -10px) 미세 복귀 */
+  [style*="translateX(-24px)"] {
+    transform: translateX(-10px) !important;
+  }
+</style>
 
