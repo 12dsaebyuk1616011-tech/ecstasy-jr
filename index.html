@@ -2557,3 +2557,20 @@ document.addEventListener("click", () => setTimeout(lockSinglePureBar, 350));
   }
 </style>
 
+<script>
+(() => {
+  const TARGETS = ["Song Title", "Chant Title", "Chant Phonetics", "Lyrics & Metatags", "Style Prompt", "Vocal Gender"];
+  const applyOrbitronSubtitles = () => {
+    document.querySelectorAll("h1, h2, h3, h4, label, div, span").forEach(el => {
+      if (el.children.length > 2) return;
+      const txt = (el.textContent || "").trim();
+      if (TARGETS.some(t => txt.startsWith(t))) {
+        el.style.setProperty("font-family", "'Orbitron', sans-serif", "important");
+        el.style.setProperty("letter-spacing", "0.6px", "important");
+      }
+    });
+  };
+  applyOrbitronSubtitles();
+  setTimeout(applyOrbitronSubtitles, 500);
+})();
+</script>
