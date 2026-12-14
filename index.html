@@ -2251,3 +2251,65 @@ document.addEventListener("click", () => setTimeout(lockSinglePureBar, 350));
     height: 36px !important;
   }
 </style>
+<style>
+  #nkpstRealFooter {
+    padding: 6px 24px 10px 116px !important;
+    background: #16041b !important;
+    border: none !important;
+    display: flex !important;
+    align-items: center !important;
+    box-sizing: border-box !important;
+  }
+  #nkpstRealBox {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    width: 100% !important;
+    background: #15051a !important;
+    border: 2px solid #00E5D6 !important;
+    border-radius: 14px !important;
+    padding: 4px 6px 4px 14px !important;
+    box-shadow: 0 0 14px rgba(0, 229, 214, 0.4) !important;
+    box-sizing: border-box !important;
+  }
+  #nkpstRealBox textarea {
+    flex: 1 !important;
+    height: 36px !important;
+    min-height: 36px !important;
+    max-height: 36px !important;
+    border: none !important;
+    background: transparent !important;
+    color: #FFFFFF !important;
+    box-shadow: none !important;
+    outline: none !important;
+    padding: 6px 4px !important;
+    font-size: 16px !important;
+    resize: none !important;
+  }
+</style>
+<script>
+(() => {
+  const buildRealBox = () => {
+    const inp = document.getElementById("nkpstChatInput");
+    const studio = document.getElementById("nkpstChatStudio");
+    if (!inp || !studio || document.getElementById("nkpstRealBox")) return;
+    const footer = studio.lastElementChild;
+    const sendBtn = Array.from(studio.querySelectorAll("button")).find(b => b.textContent.trim().startsWith("SEND"));
+    footer.id = "nkpstRealFooter";
+    footer.innerHTML = "";
+    const box = document.createElement("div");
+    box.id = "nkpstRealBox";
+    box.appendChild(inp);
+    if (sendBtn) {
+      sendBtn.textContent = "SEND";
+      sendBtn.style.cssText = "width:96px;min-width:96px;height:40px;background:linear-gradient(145deg,#cb00fa,#9e00c4);color:#FFF;border:2px solid #f29eff;border-radius:10px;font-family:'Orbitron',sans-serif;font-size:14px;font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center;padding-right:8px;flex-shrink:0";
+      box.appendChild(sendBtn);
+    }
+    footer.appendChild(box);
+  };
+  buildRealBox();
+  setTimeout(buildRealBox, 500);
+  document.addEventListener("click", () => setTimeout(buildRealBox, 100));
+})();
+</script>
+
