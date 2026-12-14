@@ -2469,3 +2469,25 @@ document.addEventListener("click", () => setTimeout(lockSinglePureBar, 350));
   document.addEventListener("click", () => setTimeout(cleanTopLabels, 100));
 })();
 </script>
+
+<script>
+(() => {
+  const padPinkTop = () => {
+    const feed = document.getElementById("nkpstChatFeed");
+    if (!feed) return;
+    Array.from(feed.children).forEach(msg => {
+      if (msg.style.alignSelf === "flex-end") {
+        msg.style.setProperty("padding-top", "12px", "important");
+        msg.style.setProperty("padding-bottom", "10px", "important");
+      }
+    });
+  };
+  padPinkTop();
+  setTimeout(padPinkTop, 500);
+  const feed = document.getElementById("nkpstChatFeed");
+  if (feed) new MutationObserver(padPinkTop).observe(feed, { childList: true });
+  document.addEventListener("click", () => setTimeout(padPinkTop, 120));
+})();
+</script>
+
+
