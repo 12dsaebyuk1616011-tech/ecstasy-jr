@@ -2421,3 +2421,24 @@ document.addEventListener("click", () => setTimeout(lockSinglePureBar, 350));
     line-height: 1.55 !important;
   }
 </style>
+
+<script>
+(() => {
+  const setPink16pt = () => {
+    const feed = document.getElementById("nkpstChatFeed");
+    if (!feed) return;
+    Array.from(feed.children).forEach(msg => {
+      if (msg.style.alignSelf === "flex-end") {
+        msg.style.setProperty("font-size", "16pt", "important");
+        msg.style.setProperty("line-height", "1.45", "important");
+      }
+    });
+  };
+  setPink16pt();
+  setTimeout(setPink16pt, 500);
+  const feed = document.getElementById("nkpstChatFeed");
+  if (feed) new MutationObserver(setPink16pt).observe(feed, { childList: true });
+  document.addEventListener("click", () => setTimeout(setPink16pt, 120));
+})();
+</script>
+
