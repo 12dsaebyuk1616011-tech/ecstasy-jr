@@ -2339,3 +2339,9 @@ document.addEventListener("click", () => setTimeout(lockSinglePureBar, 350));
     padding: 6px 4px !important;
   }
 </style>
+<style>
+  /* 오른쪽 끝선만 정확히 1.75 inch(168px 추가 → 192px) 안쪽으로 안전하게 당김 (내부 구조 100% 보존) */
+  #nkpstChatStudio > div:last-child {
+    margin-right: 192px !important;
+  }
+</style>
