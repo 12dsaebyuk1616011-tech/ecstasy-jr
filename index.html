@@ -1959,3 +1959,19 @@ setInterval(() => {
 }, 200);
 </script>
 
+<style>
+  /* 1. 안쪽 textarea 자체의 테두리·입체 그림자·외곽선 100% 제거 → 겹침 박스 완전 해소 */
+  #nkpstChatInput {
+    border: none !important;
+    box-shadow: none !important;
+    outline: none !important;
+    background: transparent !important;
+  }
+
+  /* 2. 바깥 단일 박스(#nkpstFinalOneBox)만 깔끔한 1겹 테두리로 유지 */
+  #nkpstFinalOneBox {
+    border: 2px solid #00E5D6 !important;
+    box-shadow: none !important;
+    background: #15051a !important;
+  }
+</style>
