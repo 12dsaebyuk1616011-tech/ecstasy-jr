@@ -1636,5 +1636,27 @@ window.addEventListener("load", () => {
   }
 });
 </script>
+<style>
+  /* 대표님 핑크 색깔 박스: 위로 바짝 당겨 세로 길이 2인치 초슬림 압축 */
+  #nkpstChatFeed > div[style*="flex-end"] {
+    flex-shrink: 0 !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin-top: -6px !important;
+    padding: 1px 12px !important;
+    font-size: 13.5px !important;
+    line-height: 1.08 !important;
+  }
+  /* 엑스터시 주니어 박스: 글씨 삐져나옴 완전 차단(flex-shrink:0) + 세로 2인치 확장 + 좌측 1/16인치 이동 */
+  #nkpstChatFeed > div[style*="flex-start"] {
+    flex-shrink: 0 !important;
+    height: auto !important;
+    min-height: 260px !important;
+    margin-left: 13px !important;
+    padding: 14px 18px 28px !important;
+    line-height: 1.55 !important;
+    overflow: visible !important;
+  }
+</style>
 
 
