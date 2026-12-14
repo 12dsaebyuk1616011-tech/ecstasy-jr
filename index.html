@@ -2676,3 +2676,10 @@ document.addEventListener("click", () => setTimeout(lockSinglePureBar, 350));
   setTimeout(pullLeftSlightly, 500);
 })();
 </script>
+<style>
+  /* 위쪽 스크립트의 여백을 최우선 순위로 덮어써서 6개 서브타이틀을 왼쪽으로 정확히 3/8 inch 이동 */
+  h2[style*="padding-left"] {
+    padding-left: 0px !important;
+    margin-left: 0px !important;
+  }
+</style>
