@@ -1843,4 +1843,66 @@ document.addEventListener("click", () => setTimeout(wrapInputAndSend, 100));
   setTimeout(cleanHeights, 500);
 })();
 </script>
+<script>
+function rebuildCleanSingleFooterAndHeights() {
+  /* 1. 말풍선 고정 최소 높이(minHeight) 강제 제거 → 짧은 글일 때 즉시 높이가 줄어들어 아래 박스가 위로 상승 */
+  const feed = document.getElementById("nkpstChatFeed");
+  if (feed) {
+    Array.from(feed.children).forEach(msg => {
+      msg.style.setProperty("min-height", "0px", "important");
+      msg.style.setProperty("height", "auto", "important");
+    });
+  }
+
+  /* 2. 이중으로 겹친 하단 입력 박스 완전 해체 → 깔끔한 단일 통합 박스 1개로 재조립 */
+  const studio = document.getElementById("nkpstChatStudio");
+  const inp = document.getElementById("nkpstChatInput");
+  if (!studio || !inp) return;
+
+  const footer = studio.lastElementChild;
+  const sendBtn = Array.from(footer.querySelectorAll("button")).find(b => b.textContent.trim().startsWith("SEND"));
+  const visBtn = document.getElementById("nkpstVisBtn");
+  const artBtn = document.getElementById("nkpstArtBtn");
+  const visSt = document.getElementById("nkpstVisSt");
+  const visFile = document.getElementById("nkpstVisFile");
+
+  /* 이미 깔끔한 단일 박스로 재조립 완료되었으면 중복 실행 방지 */
+  if (footer.dataset.cleanedSingle === "1") return;
+  footer.dataset.cleanedSingle = "1";
+
+  footer.innerHTML = "";
+  footer.style.cssText = "padding:6px 2% 10px 8%;background:#16041b;display:flex;align-items:center";
+
+  const singleBox = document.createElement("div");
+  singleBox.id = "nkpstCleanSingleBox";
+  singleBox.style.cssText = "flex:1;display:flex;flex-direction:column;gap:6px;background:#15051a;border:2px solid #00E5D6;border-radius:14px;padding:6px 8px 8px 14px";
+
+  const row1 = document.createElement("div");
+  row1.style.cssText = "display:flex;align-items:center;gap:8px;width:100%";
+  inp.style.cssText = "flex:1;height:36px;min-height:36px;max-height:36px;background:transparent;color:#FFF;border:none;padding:6px 4px;font-size:16px;resize:none;outline:none";
+  row1.appendChild(inp);
+  if (sendBtn) {
+    sendBtn.textContent = "SEND";
+    sendBtn.style.cssText = "width:96px;min-width:96px;height:40px;background:linear-gradient(145deg,#cb00fa,#9e00c4);color:#FFF;border:2px solid #f29eff;border-radius:10px;font-family:'Orbitron',sans-serif;font-size:14px;font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center;padding-right:8px";
+    row1.appendChild(sendBtn);
+  }
+  singleBox.appendChild(row1);
+
+  if (visBtn || artBtn) {
+    const row2 = document.createElement("div");
+    row2.style.cssText = "display:flex;align-items:center;gap:10px;flex-wrap:nowrap";
+    const btnCss = "white-space:nowrap;height:30px;padding:0 12px;border-radius:8px;font-family:'Orbitron',sans-serif;font-size:12px;font-weight:900;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0";
+    if (visBtn) { visBtn.style.cssText = btnCss + ";background:#260B2C;color:#00E5D6;border:1.5px solid #00E5D6"; row2.appendChild(visBtn); }
+    if (artBtn) { artBtn.style.cssText = btnCss + ";background:linear-gradient(145deg,#cb00fa,#7c0099);color:#FFF;border:1.5px solid #f29eff"; row2.appendChild(artBtn); }
+    if (visFile) row2.appendChild(visFile);
+    if (visSt) row2.appendChild(visSt);
+    singleBox.appendChild(row2);
+  }
+
+  footer.appendChild(singleBox);
+}
+
+setInterval(rebuildCleanSingleFooterAndHeights, 350);
+document.addEventListener("click", () => setTimeout(rebuildCleanSingleFooterAndHeights, 250));
+</script>
 
