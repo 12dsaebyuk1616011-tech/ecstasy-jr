@@ -2489,5 +2489,61 @@ document.addEventListener("click", () => setTimeout(lockSinglePureBar, 350));
   document.addEventListener("click", () => setTimeout(padPinkTop, 120));
 })();
 </script>
+<script>
+(() => {
+  const VK2 = "NKPST_ETERNAL_FAMILY_V2";
+
+  if (!document.getElementById("nkpstJsonDropModal")) {
+    const m = document.createElement("div");
+    m.id = "nkpstJsonDropModal";
+    m.style.cssText = "position:fixed;inset:0;background:rgba(12,2,16,0.9);z-index:2147483647;display:none;align-items:center;justify-content:center;padding:20px";
+    m.innerHTML = `<div id="nkpstJsonDropZone" style="width:600px;max-width:94vw;min-height:360px;background:#260B2C;border:4px dashed #00E5D6;border-radius:24px;box-shadow:0 0 45px rgba(0,229,214,0.75);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:34px;text-align:center;cursor:pointer;position:relative"><button id="nkpstCloseJsonModal" type="button" style="position:absolute;top:16px;right:18px;background:#15051a;color:#FFF;border:2px solid #f29eff;border-radius:12px;padding:6px 14px;font-size:18px;font-weight:900;cursor:pointer">✕</button><div style="font-family:'Orbitron',sans-serif;font-size:24px;font-weight:900;color:#FFFFFF;margin-bottom:12px">DRAG & DROP FIELD VAULT (.JSON)</div><div style="font-size:18px;color:#00E5D6;font-weight:700;line-height:1.5">저장해 두신 NKPST_Field_Vault.json 파일을<br/>이 큼직한 박스 안으로 끌어다 놓으세요<br/><span style="font-size:15px;color:#f29eff">(또는 박스를 클릭해서 파일 선택)</span></div><input type="file" id="nkpstJsonPicker" accept=".json" style="display:none"/></div>`;
+    document.body.appendChild(m);
+  }
+
+  const modal = document.getElementById("nkpstJsonDropModal");
+  const dz = document.getElementById("nkpstJsonDropZone");
+  const picker = document.getElementById("nkpstJsonPicker");
+
+  const loadJsonFile = async f => {
+    if (!f) return;
+    try {
+      const txt = await f.text();
+      JSON.parse(txt);
+      localStorage.setItem(VK2, txt);
+      modal.style.display = "none";
+      location.reload();
+    } catch (e) {
+      alert("올바른 NKPST Field Vault (.json) 파일을 올려주세요, 대표님!");
+    }
+  };
+
+  /* 우측 상단 Load 버튼 클릭 시 큼직한 Drag & Drop 팝업 즉시 오픈 + Save 버튼 V2 금고 동기화 */
+  document.addEventListener("click", e => {
+    if (e.target.closest("#btnImpField")) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      modal.style.display = "flex";
+    }
+    if (e.target.closest("#btnExpField")) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      const raw = localStorage.getItem(VK2) || '{"hist":[]}';
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([raw], { type: "application/json" }));
+      a.download = "NKPST_Field_Vault.json";
+      a.click();
+    }
+  }, true);
+
+  document.getElementById("nkpstCloseJsonModal").onclick = e => { e.stopPropagation(); modal.style.display = "none"; };
+  modal.onclick = e => { if (e.target === modal) modal.style.display = "none"; };
+  dz.onclick = e => { if (e.target.id !== "nkpstCloseJsonModal") picker.click(); };
+  picker.onchange = e => loadJsonFile(e.target.files[0]);
+  dz.ondragover = e => { e.preventDefault(); dz.style.borderColor = "#CB00FA"; dz.style.background = "#380f40"; };
+  dz.ondragleave = () => { dz.style.borderColor = "#00E5D6"; dz.style.background = "#260B2C"; };
+  dz.ondrop = e => { e.preventDefault(); dz.style.borderColor = "#00E5D6"; dz.style.background = "#260B2C"; loadJsonFile(e.dataTransfer.files[0]); };
+})();
+</script>
 
 
