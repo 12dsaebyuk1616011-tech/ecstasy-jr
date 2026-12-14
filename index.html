@@ -2217,3 +2217,37 @@ document.addEventListener("click", () => setTimeout(lockSinglePureBar, 350));
   }
 </style>
 
+<style>
+  /* 1. 타이핑 영역 전체를 오른쪽으로 1.25 inch(90px 추가 → 총 116px) 정밀 이동 */
+  #nkpstChatStudio > div:last-child {
+    padding: 6px 24px 10px 116px !important;
+  }
+
+  /* 2. 입력창과 SEND 버튼을 한 몸으로 감싸는 단일 발광 에메랄드(#00E5D6) 1겹 박스 복원 */
+  #nkpstPureBar,
+  #nkpstFinalOneBox,
+  #nkpstUnifiedInputShell {
+    display: flex !important;
+    align-items: center !important;
+    width: 100% !important;
+    background: #15051a !important;
+    border: 2px solid #00E5D6 !important;
+    border-radius: 14px !important;
+    padding: 4px 6px 4px 14px !important;
+    box-shadow: 0 0 14px rgba(0, 229, 214, 0.35) !important;
+    box-sizing: border-box !important;
+  }
+
+  /* 3. 안쪽 textarea 자체 테두리만 완전히 꺼서 이중 테두리 0% + SEND 버튼이 박스 안쪽에 쏙 안착 */
+  #nkpstPureBar #nkpstChatInput,
+  #nkpstFinalOneBox #nkpstChatInput,
+  #nkpstUnifiedInputShell #nkpstChatInput {
+    border: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    outline: none !important;
+    flex: 1 !important;
+    padding: 6px 4px !important;
+    height: 36px !important;
+  }
+</style>
