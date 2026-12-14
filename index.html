@@ -1905,4 +1905,57 @@ function rebuildCleanSingleFooterAndHeights() {
 setInterval(rebuildCleanSingleFooterAndHeights, 350);
 document.addEventListener("click", () => setTimeout(rebuildCleanSingleFooterAndHeights, 250));
 </script>
+<style>
+  /* 1. 구형 중복 래퍼 및 불필요한 아트 버튼 2개 완전 숨김(Avant G Jr.로 독립 이관) */
+  #nkpstInsideLeftBar, #nkpstVisBtn, #nkpstArtBtn, #nkpstVisSt {
+    display: none !important;
+  }
+
+  /* 2. 짧은 글일 때 말풍선 높이 즉시 축소(아래 박스가 위로 자동 상승) */
+  #nkpstChatFeed > div {
+    min-height: 0px !important;
+    height: auto !important;
+  }
+</style>
+<script>
+setInterval(() => {
+  /* 말풍선 고정 높이 강제 제거 */
+  const feed = document.getElementById("nkpstChatFeed");
+  if (feed) {
+    Array.from(feed.children).forEach(msg => {
+      msg.style.setProperty("min-height", "0px", "important");
+      msg.style.setProperty("height", "auto", "important");
+    });
+  }
+
+  /* 3개로 늘어난 하단 중복 박스 전부 해체 → 오직 '입력칸 + SEND' 단일 박스 1개만 유지 */
+  const studio = document.getElementById("nkpstChatStudio");
+  const inp = document.getElementById("nkpstChatInput");
+  if (!studio || !inp) return;
+
+  const footer = studio.lastElementChild;
+  const sendBtn = Array.from(footer.querySelectorAll("button")).find(b => b.textContent.trim().startsWith("SEND"));
+
+  /* 이미 1개의 깔끔한 단일 박스만 있으면 그대로 유지 */
+  if (footer.children.length === 1 && footer.firstElementChild.id === "nkpstFinalOneBox") return;
+
+  footer.innerHTML = "";
+  footer.style.cssText = "padding:6px 2% 10px 8%;background:#16041b;display:flex;align-items:center";
+
+  const oneBox = document.createElement("div");
+  oneBox.id = "nkpstFinalOneBox";
+  oneBox.style.cssText = "flex:1;display:flex;align-items:center;gap:8px;background:#15051a;border:2px solid #00E5D6;border-radius:14px;padding:4px 6px 4px 14px";
+
+  inp.style.cssText = "flex:1;height:36px;min-height:36px;max-height:36px;background:transparent;color:#FFF;border:none;padding:6px 4px;font-size:16px;resize:none;outline:none";
+  oneBox.appendChild(inp);
+
+  if (sendBtn) {
+    sendBtn.textContent = "SEND";
+    sendBtn.style.cssText = "width:96px;min-width:96px;height:40px;background:linear-gradient(145deg,#cb00fa,#9e00c4);color:#FFF;border:2px solid #f29eff;border-radius:10px;font-family:'Orbitron',sans-serif;font-size:14px;font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center;padding-right:8px;flex-shrink:0";
+    oneBox.appendChild(sendBtn);
+  }
+
+  footer.appendChild(oneBox);
+}, 200);
+</script>
 
