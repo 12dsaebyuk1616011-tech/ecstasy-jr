@@ -2313,3 +2313,29 @@ document.addEventListener("click", () => setTimeout(lockSinglePureBar, 350));
 })();
 </script>
 
+<style>
+  /* 이미 화면에 존재하는 맨 밑 영역 자체에 발광 에메랄드 테두리를 직접 입혀 타이핑 칸 + SEND 버튼을 한 몸으로 감쌈! */
+  #nkpstChatStudio > div:last-child {
+    margin: 4px 24px 10px 116px !important;
+    padding: 4px 6px 4px 14px !important;
+    width: auto !important;
+    background: #15051a !important;
+    border: 2px solid #00E5D6 !important;
+    border-radius: 14px !important;
+    box-shadow: 0 0 14px rgba(0, 229, 214, 0.4) !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+  }
+
+  /* 안쪽 타이핑 칸 자체 테두리는 완전히 끄고 클릭 시에도 이중 테두리 0% */
+  #nkpstChatInput, #nkpstChatInput:focus {
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    flex: 1 !important;
+    height: 36px !important;
+    padding: 6px 4px !important;
+  }
+</style>
