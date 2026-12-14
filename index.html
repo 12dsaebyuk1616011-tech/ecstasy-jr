@@ -2412,3 +2412,12 @@ document.addEventListener("click", () => setTimeout(lockSinglePureBar, 350));
   document.addEventListener("click", () => setTimeout(attachPinkToggles, 120));
 })();
 </script>
+
+<style>
+  /* 대표님 핑크 박스 & 엑스터시 주니어 박스 모두 동일하게 18pt 고가독성 통일 */
+  #nkpstChatFeed > div[style*="flex-end"],
+  #nkpstChatFeed > div[style*="flex-start"] {
+    font-size: 18pt !important;
+    line-height: 1.55 !important;
+  }
+</style>
