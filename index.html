@@ -2184,3 +2184,20 @@ document.addEventListener("click", () => setTimeout(lockSinglePureBar, 350));
     box-shadow: none !important;
   }
 </style>
+
+<style>
+  /* 1. 맨 밑 Text 입력 박스: 왼쪽으로 3/8 inch(27px) 확실하게 이동 */
+  #nkpstChatStudio > div:last-child {
+    transform: translateX(-45px) !important;
+  }
+
+  /* 2. 엑스터시 주니어 박스: 왼쪽으로 1/2 inch(36px) 이동 */
+  #nkpstChatFeed > div[style*="flex-start"] {
+    margin-left: 4px !important;
+  }
+
+  /* 3. 대표님 핑크 박스: 왼쪽으로 3/8 inch(27px) 이동 */
+  #nkpstChatFeed > div[style*="flex-end"] {
+    margin-right: 193px !important;
+  }
+</style>
