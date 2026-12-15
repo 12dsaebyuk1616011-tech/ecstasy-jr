@@ -624,3 +624,41 @@ if (dz) {
   dz.ondrop = e => { e.preventDefault(); dz.style.borderColor = "#00E5D6"; loadVaultFile(e.dataTransfer.files[0]); };
 }
 </script>
+
+<script>
+(() => {
+  const BAL_KEY = "NKPST_PIAPI_BAL_V1";
+  if (!localStorage.getItem(BAL_KEY)) localStorage.setItem(BAL_KEY, "4.53959");
+
+  const updatePiQuota = () => {
+    const dr = document.getElementById("piDrawer");
+    const st = document.getElementById("piStatusMsg");
+    if (!dr || !st) return;
+
+    const bal = Math.max(0, parseFloat(localStorage.getItem(BAL_KEY) || "4.53959"));
+    const runsLeft = Math.floor(bal / 0.80);
+
+    let qBox = document.getElementById("piQuotaBox");
+    if (!qBox) {
+      qBox = document.createElement("div");
+      qBox.id = "piQuotaBox";
+      qBox.style.cssText = "background:#1b0720;border:2px solid #00E5D6;border-radius:12px;padding:10px 12px;margin-top:14px;font-size:13.5px;color:#FFF;line-height:1.55";
+      st.insertAdjacentElement("afterend", qBox);
+    }
+    qBox.innerHTML = `<div style="display:flex;justify-content:space-between;color:#00E5D6;font-weight:900"><span>💰 남은 잔액</span><span>$${bal.toFixed(2)}</span></div><div style="margin-top:4px;color:#f29eff;font-weight:800">🎵 남은 생성: <span style="color:#FFF">딱 ${runsLeft}회 가능 (건질 수 있는 완곡 ${runsLeft}곡)</span></div>`;
+  };
+
+  updatePiQuota();
+
+  const origGen = window.generateTrack;
+  if (typeof origGen === "function") {
+    window.generateTrack = async function() {
+      await origGen.apply(this, arguments);
+      const cur = parseFloat(localStorage.getItem(BAL_KEY) || "4.53959");
+      localStorage.setItem(BAL_KEY, Math.max(0, cur - 0.80).toFixed(5));
+      updatePiQuota();
+    };
+  }
+})();
+</script>
+
