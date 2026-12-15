@@ -659,5 +659,55 @@ if (dz) {
     };
   }
 })();
+  /* [NKPST ETERNITY LOOP & PERMANENT AUDIO VAULT — CLEAN UNIFIED] */
+let activeArtIdx = -1;
+
+window.selectTrack = i => {
+  const t = tracks[i];
+  const plays = document.querySelectorAll(".art-play");
+  if (!t || !aud) return;
+
+  /* 1. ■ (활성) 상태인 동일 트랙 재클릭 → 즉시 STOP 및 ▶ 복귀 (Eternity 무한 루프) */
+  if (activeArtIdx === i) {
+    aud.pause();
+    aud.currentTime = 0;
+    activeArtIdx = -1;
+    plays.forEach(el => el.textContent = "▶");
+    document.getElementById("nowTrackTitle").textContent = "🎧 Ready to Play Track";
+    return;
+  }
+
+  /* 2. 새 트랙 클릭 → 즉시 PLAY 및 해당 1:1 그래픽만 ■ 로 전환 */
+  activeArtIdx = i;
+  curIdx = i;
+  plays.forEach((el, idx) => el.textContent = idx === i ? "■" : "▶");
+  document.getElementById("nowTrackTitle").textContent = "🎧 " + t.title;
+
+  aud.src = t.blob ? URL.createObjectURL(t.blob) : t.url;
+  aud.play().catch(() => {
+    document.getElementById("nowTrackTitle").textContent = "⚠️ 만료된 임시 링크입니다 (새 생성곡은 영구 보존됨)";
+  });
+};
+
+if (aud) {
+  aud.onended = () => {
+    activeArtIdx = -1;
+    document.querySelectorAll(".art-play").forEach(el => el.textContent = "▶");
+  };
+}
+
+/* 3. 앞으로 생성되는 모든 곡은 임시 URL 만료 없이 오디오 파일(Blob) 자체를 영구 보존 */
+const origSaveItem = typeof saveTrackItem === "function" ? saveTrackItem : null;
+if (origSaveItem) {
+  window.saveTrackItem = async item => {
+    try {
+      if (item.url && !item.blob) {
+        const resp = await fetch(item.url);
+        if (resp.ok) item.blob = await resp.blob();
+      }
+    } catch (e) {}
+    return origSaveItem(item);
+  };
+}
 </script>
 
