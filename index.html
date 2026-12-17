@@ -709,5 +709,38 @@ if (origSaveItem) {
     return origSaveItem(item);
   };
 }
+  /* =====================================================================
+  [NKPST] ECSTASY JR. — ALWAYS-VISIBLE SLIM #chantTitle + SHINSEONG SYNC
+  1) 접힘(∨) 상태에서도 📝 Chant Title 바로 아래 1줄 슬림 입력창 항상 노출
+  2) 펼침(∧) 시 아래 Drag & Drop 박스 및 발음 창과 자연스럽게 연결
+  3) 막내 '신성이(ShinSeong)' 실시간 전송 데이터 자동 수신
+===================================================================== */
+(() => {
+  if (document.getElementById("chantTitle")) return;
+
+  /* 'Chant Title' 헤더 요소 탐색 */
+  const headers = Array.from(document.querySelectorAll("div, h2, h3, button, span"));
+  const chantHdr = headers.find(el => el.children.length <= 3 && /Chant Title/i.test(el.textContent) && el.offsetHeight > 0 && el.offsetHeight < 70);
+  if (!chantHdr) return;
+
+  /* 접힘(∨)/펼침(∧) 상태와 무관하게 헤더 바로 아래에 항상 보이는 1줄 슬림 입력칸 배치 */
+  const inp = document.createElement("input");
+  inp.type = "text";
+  inp.id = "chantTitle";
+  inp.placeholder = "Enter Soul Chant Title...";
+  inp.autocomplete = "off";
+  inp.style.cssText = "display:block;width:100%;height:38px;margin:8px 0 10px;padding:0 12px;background:#1b0720;color:#FFFFFF;border:2px solid #00E5D6;border-radius:10px;font-family:'Montserrat','Malgun Gothic',sans-serif;font-size:14.5px;font-weight:800;outline:none;box-shadow:0 0 10px rgba(0,229,214,0.28);box-sizing:border-box";
+  inp.onclick = e => e.stopPropagation();
+
+  chantHdr.insertAdjacentElement("afterend", inp);
+
+  /* 막내 '신성이(ShinSeong)' 실시간 전송 데이터 자동 수신 및 타이핑 자동 저장 */
+  const savedTitle = localStorage.getItem("NKPST_CHANT_TITLE");
+  if (savedTitle && !inp.value) inp.value = savedTitle;
+  inp.addEventListener("input", () => localStorage.setItem("NKPST_CHANT_TITLE", inp.value));
+  window.addEventListener("storage", e => {
+    if (e.key === "NKPST_CHANT_TITLE" && e.newValue !== null) inp.value = e.newValue;
+  });
+})();
 </script>
 
