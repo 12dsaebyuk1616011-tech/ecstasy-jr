@@ -930,4 +930,35 @@ window.generateTrack = async function() {
     if (btn) btn.textContent = "GENERATE";
   }
 };
+  /* =====================================================================
+  [NKPST] ECSTASY JR. — INDEPENDENCE DAY NEURON PURGE (404 ERROR CLEANER)
+  채팅 피드 및 로컬 저장소(Neuron)에 남은 과거 404 에러 메시지 100% 정화
+===================================================================== */
+(() => {
+  const is404Noise = txt => /404|not\s*found|api\s*error|failed\s*to\s*fetch|에러|오류/i.test(txt || "");
+
+  /* 1. 브라우저 저장소(localStorage) 내 채팅 기록에서 404 메시지 영구 삭제 */
+  Object.keys(localStorage).forEach(k => {
+    if (/chat|nkpst|history|msg|vault/i.test(k)) {
+      try {
+        const val = JSON.parse(localStorage.getItem(k));
+        if (Array.isArray(val)) {
+          const cleaned = val.filter(item => !is404Noise(typeof item === "string" ? item : JSON.stringify(item)));
+          if (cleaned.length !== val.length) localStorage.setItem(k, JSON.stringify(cleaned));
+        }
+      } catch (e) {}
+    }
+  });
+
+  /* 2. 화면 채팅 피드(#nkpstChatFeed)에 남아 있는 404 말풍선 즉시 제거 */
+  const sweepDom = () => {
+    const feed = document.getElementById("nkpstChatFeed");
+    if (!feed) return;
+    Array.from(feed.children).forEach(el => {
+      if (is404Noise(el.textContent)) el.remove();
+    });
+  };
+  sweepDom();
+  setTimeout(sweepDom, 300);
+})();
 </script>
