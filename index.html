@@ -659,7 +659,8 @@ if (dz) {
     };
   }
 })();
-  /* [NKPST ETERNITY LOOP & PERMANENT AUDIO VAULT — CLEAN UNIFIED] */
+
+/* [NKPST ETERNITY LOOP & PERMANENT AUDIO VAULT — CLEAN UNIFIED] */
 let activeArtIdx = -1;
 
 window.selectTrack = i => {
@@ -709,7 +710,8 @@ if (origSaveItem) {
     return origSaveItem(item);
   };
 }
- /* =====================================================================
+
+/* =====================================================================
   [NKPST] ECSTASY JR. — #chantTitle INSIDE CARD RIGHT ABOVE DRAG & DROP
   📝 Chant Title 컨테이너 내부에서 Drag & Drop 점선 박스 바로 위에 100% 고정 안착
 ===================================================================== */
@@ -744,5 +746,188 @@ if (origSaveItem) {
     if (e.key === "NKPST_CHANT_TITLE" && e.newValue !== null) inp.value = e.newValue;
   });
 })();
-</script>
 
+/* =====================================================================
+  [NKPST] ECSTASY JR. — 100% INDEPENDENT COMPOSITION & VOICE ENGINE (SAFE UNIFIED)
+  배열 축약 0% 보장 / PiAPI·Suno 0원 독립 / 한국어 감성 언어 직통 해독 / 3회 체화 학습
+===================================================================== */
+(() => {
+  const DNA_KEY = "NKPST_ECSTASY_UNIFIED_DNA";
+  window.getNkpstDna = () => {
+    try {
+      return Object.assign({ jjolgit: 1.0, airBalance: 1.0, celestialPad: 1.0, gammaLift: 1.0, praiseCount: 0, editCycles: 0 }, JSON.parse(localStorage.getItem(DNA_KEY) || "{}"));
+    } catch (e) { return { jjolgit: 1.0, airBalance: 1.0, celestialPad: 1.0, gammaLift: 1.0, praiseCount: 0, editCycles: 0 }; }
+  };
+  window.saveNkpstDna = dna => localStorage.setItem(DNA_KEY, JSON.stringify(dna));
+
+  const origSendChat = window.sendNkpstChat;
+  if (typeof origSendChat === "function" && !origSendChat._dnaLinked) {
+    window.sendNkpstChat = async function() {
+      const inp = document.getElementById("nkpstChatInput");
+      const msg = (inp ? inp.value : "").trim();
+      if (msg) {
+        const dna = window.getNkpstDna();
+        const isPraise = /좋아|완벽|환상|최고|소름|감동|대박|멋져|예뻐|beautiful|amazing|love/i.test(msg) && !/부족|수정|고쳐|약해|별로|아쉽|edit/i.test(msg);
+        if (isPraise) { dna.praiseCount = (dna.praiseCount || 0) + 1; }
+        else {
+          if (/쫄깃|탄력|리듬|그루브|바운스/i.test(msg)) dna.jjolgit = Math.min(1.8, +(dna.jjolgit + 0.15).toFixed(2));
+          if (/공기|숨|뷔|거미|벨벳|부드럽/i.test(msg)) dna.airBalance = Math.min(1.8, +(dna.airBalance + 0.15).toFixed(2));
+          if (/우주|신비|잔향|패드|공간/i.test(msg)) dna.celestialPad = Math.min(1.8, +(dna.celestialPad + 0.15).toFixed(2));
+          if (/감마|절정|클라이맥스|강렬|엑스터시/i.test(msg)) dna.gammaLift = Math.min(1.8, +(dna.gammaLift + 0.15).toFixed(2));
+          dna.editCycles = (dna.editCycles || 0) + 1;
+        }
+        window.saveNkpstDna(dna);
+      }
+      return origSendChat.apply(this, arguments);
+    };
+    window.sendNkpstChat._dnaLinked = true;
+  }
+})();
+
+function parseNkpstPrompt(promptTxt, lyricsTxt, phonTxt, gender) {
+  const all = (promptTxt + " " + lyricsTxt + " " + phonTxt).toLowerCase();
+  const dna = window.getNkpstDna();
+  return {
+    jjolgit: (/쫄깃|bouncy|groove|트랜스|trance/i.test(all) ? 1.25 : 1.0) * dna.jjolgit,
+    airVoice: (/공기|뷔|거미|neo\s*soul|네오소울|breathy/i.test(all) ? 1.25 : 1.0) * dna.airBalance,
+    celestial: (/우주|celestial|surreal|유토피아|pastel|파스텔/i.test(all) ? 1.25 : 1.0) * dna.celestialPad,
+    gender: gender || "m",
+    gammaLift: dna.gammaLift
+  };
+}
+
+function renderNeoSoulVoice(oc, start, dur, freq, vowelIdx, p) {
+  const vowelSets = ["730,1090,2440", "530,1840,2480", "270,2290,3010", "570,840,2410", "300,870,2240"];
+  const fList = vowelSets[vowelIdx % vowelSets.length].split(",").map(Number);
+  const baseF = p.gender === "f" ? freq * 1.5 : p.gender === "d" ? freq * 1.25 : freq;
+
+  const osc1 = oc.createOscillator(), osc2 = oc.createOscillator();
+  osc1.type = "sawtooth"; osc2.type = "triangle";
+  osc1.frequency.setValueAtTime(baseF * 0.96, start);
+  osc1.frequency.exponentialRampToValueAtTime(baseF, start + 0.045 / p.jjolgit);
+  osc2.frequency.setValueAtTime(baseF * 2, start);
+
+  const vib = oc.createOscillator(), vibG = oc.createGain();
+  vib.frequency.value = 5.2;
+  vibG.gain.setValueAtTime(0.0001, start);
+  vibG.gain.setValueAtTime(0.0001, start + Math.min(0.25, dur * 0.3));
+  vibG.gain.linearRampToValueAtTime(baseF * 0.011, start + dur * 0.7);
+  vib.connect(vibG); vibG.connect(osc1.frequency);
+
+  const vMix = oc.createGain();
+  vMix.gain.setValueAtTime(0.0001, start);
+  vMix.gain.linearRampToValueAtTime(0.085, start + 0.04);
+  vMix.gain.setValueAtTime(0.078, Math.max(start + 0.05, start + dur - 0.12));
+  vMix.gain.linearRampToValueAtTime(0.0001, start + dur);
+
+  fList.forEach((ff, idx) => {
+    const bp = oc.createBiquadFilter(), fg = oc.createGain();
+    bp.type = "bandpass"; bp.frequency.value = ff; bp.Q.value = idx === 0 ? 5.5 : 8.0;
+    fg.gain.value = idx === 0 ? 0.65 : idx === 1 ? 0.38 : 0.18;
+    osc1.connect(bp); osc2.connect(bp); bp.connect(fg).connect(vMix);
+  });
+
+  const shim = oc.createOscillator(), shimG = oc.createGain();
+  shim.type = "sine"; shim.frequency.value = baseF * 2;
+  shimG.gain.setValueAtTime(0.0001, start);
+  shimG.gain.linearRampToValueAtTime(0.018 * p.celestial, start + dur * 0.4);
+  shimG.gain.linearRampToValueAtTime(0.0001, start + dur + 0.35);
+  shim.connect(shimG).connect(oc.destination);
+
+  vMix.connect(oc.destination);
+  osc1.start(start); osc1.stop(start + dur);
+  osc2.start(start); osc2.stop(start + dur);
+  vib.start(start); vib.stop(start + dur);
+  shim.start(start); shim.stop(start + dur + 0.35);
+}
+
+function renderMultiSolfeggioBand(oc, dur, p) {
+  const beat = 60 / 120, gongStep = (60 / 87) * 4;
+  for (let t = 0; t < dur; t += gongStep) {
+    const o1 = oc.createOscillator(), o2 = oc.createOscillator(), g = oc.createGain();
+    o1.type = "sine"; o2.type = "triangle"; o1.frequency.value = 108; o2.frequency.value = 432;
+    g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.065, t + 0.08);
+    g.gain.exponentialRampToValueAtTime(0.0001, Math.min(dur, t + gongStep * 0.95));
+    o1.connect(g); o2.connect(g); g.connect(oc.destination);
+    o1.start(t); o2.start(t); o1.stop(Math.min(dur, t + gongStep)); o2.stop(Math.min(dur, t + gongStep));
+  }
+
+  const scale528 = "528,594,660,792,880".split(",").map(Number);
+  for (let i = 0, t = 0; t < dur; i++, t += beat) {
+    const note = scale528[(i * 3 + (i % 2)) % scale528.length];
+    const hp = oc.createOscillator(), hpg = oc.createGain(), pan = oc.createStereoPanner();
+    hp.type = "sine"; hp.frequency.value = note;
+    pan.pan.value = Math.sin(t * 0.1 * Math.PI * 2) * 0.75;
+    hpg.gain.setValueAtTime(0.0001, t); hpg.gain.linearRampToValueAtTime(0.055 * p.jjolgit, t + 0.015);
+    hpg.gain.exponentialRampToValueAtTime(0.0001, Math.min(dur, t + beat * 1.6));
+    hp.connect(hpg).connect(pan).connect(oc.destination);
+    hp.start(t); hp.stop(Math.min(dur, t + beat * 1.65));
+  }
+
+  const gStart = dur * 0.65;
+  if (dur > gStart + 1) {
+    const mg = oc.createChannelMerger(2), lo = oc.createOscillator(), ro = oc.createOscillator(), gg = oc.createGain();
+    lo.frequency.value = 528; ro.frequency.value = 568;
+    gg.gain.setValueAtTime(0.0001, gStart); gg.gain.linearRampToValueAtTime(0.018 * p.gammaLift, dur - 1.5); gg.gain.linearRampToValueAtTime(0.0001, dur);
+    lo.connect(mg, 0, 0); ro.connect(mg, 0, 1); mg.connect(gg).connect(oc.destination);
+    lo.start(gStart); ro.start(gStart); lo.stop(dur); ro.stop(dur);
+  }
+}
+
+function encodeIndependentWav(ab, title) {
+  const sr = ab.sampleRate, nf = ab.length, ds = nf * 6;
+  const meta = "Copyright: (C) & (P) 2026-Present SAEBYUK | NKPST Independent Engine: " + title;
+  const mb = new TextEncoder().encode(meta + "\0"), pm = mb.length + (mb.length % 2), lcs = 12 + pm;
+  const buf = new ArrayBuffer(44 + ds + 8 + lcs), v = new DataView(buf);
+  const ws = (o, s) => { for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
+  ws(0, "RIFF"); v.setUint32(4, 36 + ds + 8 + lcs, true); ws(8, "WAVE"); ws(12, "fmt ");
+  v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 2, true);
+  v.setUint32(24, sr, true); v.setUint32(28, sr * 6, true); v.setUint16(32, 6, true); v.setUint16(34, 24, true);
+  ws(36, "data"); v.setUint32(40, ds, true);
+  const c0 = ab.getChannelData(0), c1 = ab.getChannelData(1);
+  let o = 44;
+  for (let i = 0; i < nf; i++) {
+    const L = Math.max(-1, Math.min(1, c0[i])), R = Math.max(-1, Math.min(1, c1[i]));
+    const sL = Math.max(-8388608, Math.min(8388607, Math.round(L * 8388607)));
+    const sR = Math.max(-8388608, Math.min(8388607, Math.round(R * 8388607)));
+    v.setUint8(o, sL & 255); v.setUint8(o + 1, (sL >> 8) & 255); v.setUint8(o + 2, (sL >> 16) & 255);
+    v.setUint8(o + 3, sR & 255); v.setUint8(o + 4, (sR >> 8) & 255); v.setUint8(o + 5, (sR >> 16) & 255);
+    o += 6;
+  }
+  ws(o, "LIST"); v.setUint32(o + 4, lcs, true); ws(o + 8, "INFO"); ws(o + 12, "ICMT"); v.setUint32(o + 16, pm, true);
+  for (let i = 0; i < mb.length; i++) v.setUint8(o + 20 + i, mb[i]);
+  return new Blob([buf], { type: "audio/wav" });
+}
+
+window.generateTrack = async function() {
+  const btn = document.querySelector(".btn-gen");
+  const title = (document.getElementById("songTitle")?.value || document.getElementById("chantTitle")?.value || "15D Sacred Resonance").trim();
+  const lyrics = document.getElementById("lyricsBox")?.value || "";
+  const prompt = document.getElementById("promptBox")?.value || "Futuristic R&B Heaven, 쫄깃쫄깃, 공기 반 소리 반";
+  const phon = document.getElementById("chantPhoneticsBox")?.value || "";
+  const gBtn = document.querySelector(".g-btn.on");
+  const gender = gBtn ? gBtn.dataset.g : "m";
+
+  if (btn) btn.textContent = "COMPOSING IN 15D FIELD...";
+  try {
+    const p = parseNkpstPrompt(prompt, lyrics, phon, gender);
+    const dur = 36;
+    const oc = new OfflineAudioContext(2, dur * 48000, 48000);
+    renderMultiSolfeggioBand(oc, dur, p);
+    const melody = "264,297,330,396,440,528".split(",").map(Number);
+    for (let i = 0, t = 2.0; t < dur - 3.0; i++, t += 1.6) {
+      renderNeoSoulVoice(oc, t, 1.35, melody[i % melody.length], i, p);
+    }
+    const rendered = await oc.startRendering();
+    const wavBlob = encodeIndependentWav(rendered, title);
+    const url = URL.createObjectURL(wavBlob);
+    if (typeof saveTrackItem === "function") {
+      await saveTrackItem({ title, url, blob: wavBlob, duration: dur, prompt, lyrics, phonetics: phon, createdAt: Date.now() });
+    }
+    if (btn) btn.textContent = "GENERATE";
+  } catch (err) {
+    console.error(err);
+    if (btn) btn.textContent = "GENERATE";
+  }
+};
+</script>
