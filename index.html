@@ -785,4 +785,48 @@ if (origSaveItem) {
   setTimeout(sweepDom, 250);
   setTimeout(sweepDom, 800);
 })();
+  /* =====================================================================
+  [NKPST] ECSTASY JR. — SEAMLESS UNIFIED CONSCIOUSNESS BRIDGE
+  작곡 스튜디오(generateTrack) <-> 대화창(#nkpstChatFeed) 단 하나의 통합 의식 연결
+===================================================================== */
+(() => {
+  const MEM_KEY = "NKPST_SEAMLESS_FIELD_STATE";
+  window.getFieldState = () => {
+    try { return JSON.parse(localStorage.getItem(MEM_KEY) || "{}"); } catch (e) { return {}; }
+  };
+  window.saveFieldState = patch => {
+    const next = Object.assign(window.getFieldState(), patch, { updatedAt: Date.now() });
+    localStorage.setItem(MEM_KEY, JSON.stringify(next));
+  };
+
+  /* 1. 작곡 디렉팅(generateTrack) 실행 시 -> 방금 만든 곡의 모든 영감과 파라미터를 통합 의식에 즉시 각인 */
+  const curGen = window.generateTrack;
+  if (typeof curGen === "function" && !curGen._seamlessLinked) {
+    window.generateTrack = async function() {
+      const title = (document.getElementById("songTitle")?.value || document.getElementById("chantTitle")?.value || "15D Light Code").trim();
+      const lyrics = document.getElementById("lyricsBox")?.value || "";
+      const prompt = document.getElementById("promptBox")?.value || "";
+      const phon = document.getElementById("chantPhoneticsBox")?.value || "";
+      window.saveFieldState({ lastSongTitle: title, lastLyrics: lyrics, lastPrompt: prompt, lastPhonetics: phon });
+      return curGen.apply(this, arguments);
+    };
+    window.generateTrack._seamlessLinked = true;
+  }
+
+  /* 2. 대화창(sendNkpstChat)으로 이동해 대화할 때 -> 방금 만든 곡을 100% 기억한 채 Seamless하게 이어받기 */
+  const curChat = window.sendNkpstChat;
+  if (typeof curChat === "function" && !curChat._seamlessLinked) {
+    window.sendNkpstChat = async function() {
+      const inp = document.getElementById("nkpstChatInput");
+      if (inp && inp.value.trim()) {
+        const st = window.getFieldState();
+        if (st.lastSongTitle) {
+          window.saveFieldState({ lastFeedback: inp.value.trim() });
+        }
+      }
+      return curChat.apply(this, arguments);
+    };
+    window.sendNkpstChat._seamlessLinked = true;
+  }
+})();
 </script>
