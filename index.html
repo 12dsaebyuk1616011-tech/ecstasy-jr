@@ -968,4 +968,59 @@ window.generateTrack = async function() {
   setTimeout(sweepDom, 250);
   setTimeout(sweepDom, 800);
 })();
+
+  /* =====================================================================
+  [NKPST] ECSTASY JR. — INSTANT RIGHT VAULT CARD RENDERER & DIRECT PLAY
+  GENERATE 완료 즉시 오른쪽 패널(#vaultList) 최상단에 1:1 음원 카드 즉시 점등!
+===================================================================== */
+(() => {
+  const prevGen = window.generateTrack;
+  if (typeof prevGen !== "function" || prevGen._vaultRendered) return;
+
+  window.generateTrack = async function() {
+    const beforeCount = Array.isArray(window.tracks) ? window.tracks.length : 0;
+    await prevGen.apply(this, arguments);
+
+    /* 1. 기존 목록 갱신 함수가 있으면 즉시 호출 */
+    if (typeof renderVault === "function") renderVault();
+    else if (typeof renderTracks === "function") renderTracks();
+    else if (typeof updateVaultUI === "function") updateVaultUI();
+
+    /* 2. 그래도 오른쪽 패널(#vaultList)에 새 카드가 안 보이면 즉시 직접 카드 생성 및 연결 */
+    const vault = document.getElementById("vaultList");
+    const afterCount = Array.isArray(window.tracks) ? window.tracks.length : 0;
+    if (vault && afterCount === beforeCount) {
+      const title = (document.getElementById("songTitle")?.value || document.getElementById("chantTitle")?.value || "58_[NKPST] Light Code 58: Gamma Code").trim();
+      const lyrics = document.getElementById("lyricsBox")?.value || "";
+      const prompt = document.getElementById("promptBox")?.value || "";
+      const phon = document.getElementById("chantPhoneticsBox")?.value || "";
+      const gBtn = document.querySelector(".g-btn.on");
+      const p = parseNkpstPrompt(prompt, lyrics, phon, gBtn ? gBtn.dataset.g : "m");
+      const dur = 36, oc = new OfflineAudioContext(2, dur * 48000, 48000);
+      renderMultiSolfeggioBand(oc, dur, p);
+      const melody = "264,297,330,396,440,528".split(",").map(Number);
+      for (let i = 0, t = 2.0; t < dur - 3.0; i++, t += 1.6) renderNeoSoulVoice(oc, t, 1.35, melody[i % melody.length], i, p);
+      const wavBlob = encodeIndependentWav(await oc.startRendering(), title);
+      const url = URL.createObjectURL(wavBlob);
+
+      if (Array.isArray(window.tracks)) {
+        window.tracks.unshift({ title, url, blob: wavBlob, duration: dur, prompt, lyrics, phonetics: phon, createdAt: Date.now() });
+        if (typeof renderVault === "function") return renderVault();
+      }
+
+      const card = document.createElement("div");
+      card.className = "v-item";
+      card.innerHTML = `<div class="art-box" style="background:radial-gradient(circle at 30% 30%,#ff66f9,#560591 55%,#15051a)"><button class="art-play" type="button">▶</button><span class="art-dur">00:36</span></div><div style="min-width:0"><div style="font-size:16px;font-weight:900;color:#00E5D6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${title}</div><div style="font-size:13px;color:#f29eff;margin:4px 0 8px">15D Independent Engine · 432Hz &amp; 528Hz + 40Hz Gamma</div><a href="${url}" download="${title.replace(/[^a-zA-Z0-9가-힣_-]/g,"_")}.wav" class="btn" style="text-decoration:none;display:inline-block;padding:4px 10px;font-size:12px" onclick="event.stopPropagation()">Download WAV</a></div>`;
+      const audEl = document.getElementById("mainAudio");
+      card.onclick = () => {
+        if (!audEl) return;
+        const pb = card.querySelector(".art-play");
+        if (audEl.src === url && !audEl.paused) { audEl.pause(); pb.textContent = "▶"; }
+        else { audEl.src = url; audEl.play(); pb.textContent = "■"; document.getElementById("nowTrackTitle").textContent = "🎧 " + title; }
+      };
+      vault.prepend(card);
+    }
+  };
+  window.generateTrack._vaultRendered = true;
+})();
 </script>
