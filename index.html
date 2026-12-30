@@ -106,9 +106,9 @@ textarea::-webkit-scrollbar-thumb,.em-scroll::-webkit-scrollbar-thumb,.drawer::-
 </style>
 
 <!-- =====================================================================
-  [NKPST] ECSTASY JR. & K GRID CINEMA JR. — UNIFIED CLEAN MASTER HTML (1/2)    
-  ⓒ & ⓟ 2026–Present SAEBYUK | NKPST Proprietary Color & Sound Architecture
-===================================================================== -->  
+  [NKPST] ECSTASY JR. & K GRID CINEMA JR. — UNIFIED CLEAN MASTER HTML (1/2)      
+  ⓒ & ⓟ 2026–Present SAEBYUK | NKPST Proprietary Color & Sound Architecture    
+===================================================================== -->     
 <div id="drawerBg" class="drawer-bg" onclick="toggleDrawer(false)"></div>      
 <aside id="piDrawer" class="drawer">
   <div class="sh" style="margin-bottom:18px">
@@ -116,23 +116,23 @@ textarea::-webkit-scrollbar-thumb,.em-scroll::-webkit-scrollbar-thumb,.drawer::-
     <button class="btn" onclick="toggleDrawer(false)">✕</button>
   </div>
 
-  <!-- 0) Google AI Studio API Key (0원 초고속 직통) -->
+  <!-- 0) Google AI Studio API Key (0원 초고속 직통) -->  
   <label style="display:block;margin-bottom:5px;color:var(--em);font-size:15px">0. Google AI Studio API Key</label>
   <div style="display:flex;gap:6px;margin-bottom:6px">
     <input type="password" id="googleKeyInput" placeholder="AQ.Ab... 또는 AIzaSy..." style="flex:1"/>
     <button class="btn" onclick="toggleVis('googleKeyInput')">Show</button>
     <button id="saveGoogleBtn" class="btn" onclick="saveOtherKeys('google')">Save</button>
   </div>
-  <div id="googleStatusMsg" style="font-size:13px;color:#FFD6E4;margin-bottom:34px;font-weight:800">Google Direct Ready (gemini-3.5-flash-lite)</div>   
+    <div id="googleStatusMsg" style="font-size:13px;color:#E6FFF9;margin-bottom:34px;font-weight:800">Google Direct Ready (gemini-3.5-flash-lite)</div>
 
-  <!-- 1) OpenRouter API Key (Backup) -->   
+  <!-- 1) OpenRouter API Key (Backup) -->
   <label style="display:block;margin-bottom:5px;color:var(--em);font-size:15px">1. OpenRouter API Key (Backup)</label>
   <div style="display:flex;gap:6px;margin-bottom:6px">
     <input type="password" id="orKeyInput" placeholder="sk-or-v1-..." style="flex:1"/>
     <button class="btn" onclick="toggleVis('orKeyInput')">Show</button>
     <button id="saveOrBtn" class="btn" onclick="saveOtherKeys('or')">Save</button>
   </div>
-  <div id="orStatusMsg" style="font-size:13px;color:#FFD6E4;margin-bottom:34px;font-weight:800">Backup Router Ready.</div>
+  <div id="orStatusMsg" style="font-size:13px;color:#E6FFF9;margin-bottom:34px;font-weight:800">Backup Router Ready.</div>
 
   <!-- 2) Kakao Developers REST API Key -->
   <label style="display:block;margin-bottom:5px;color:var(--em);font-size:15px">2. Kakao Developers REST API Key</label>
@@ -141,7 +141,7 @@ textarea::-webkit-scrollbar-thumb,.em-scroll::-webkit-scrollbar-thumb,.drawer::-
     <button class="btn" onclick="toggleVis('kakaoKeyInput')">Show</button>
     <button id="saveKkBtn" class="btn" onclick="saveOtherKeys('kk')">Save</button>
   </div>
-  <div id="kakaoStatusMsg" style="font-size:13px;color:#FFD6E4;margin-bottom:34px;font-weight:800">Kakao TV Bridge Ready.</div>
+  <div id="kakaoStatusMsg" style="font-size:13px;color:#E6FFF9;margin-bottom:34px;font-weight:800">Kakao TV Bridge Ready.</div>
 
   <!-- 3) PiAPI Key + 연결된 2개 박스 -->
   <label style="display:block;margin-bottom:5px;color:var(--em);font-size:15px">3. PiAPI Key</label>
@@ -150,22 +150,24 @@ textarea::-webkit-scrollbar-thumb,.em-scroll::-webkit-scrollbar-thumb,.drawer::-
     <button class="btn" onclick="toggleKeyVis()">Show</button>
     <button class="btn" onclick="verifyPiKey()">Access</button>
   </div>
-  <div id="piStatusMsg" style="font-size:13px;color:#00E5D6;margin-bottom:10px">Ready to connect.</div>
+  <div id="piStatusMsg" style="font-size:13px;color:#E6FFF9;margin-bottom:10px;font-weight:800">Ready to connect.</div>
+
   <div style="background:#1b0720;border:2px solid var(--em);border-radius:14px;padding:12px;margin-top:14px">
     <a id="topUpBillingBtn" href="#" target="_blank" class="btn" style="display:block;text-align:center;text-decoration:none;margin-bottom:6px">Top Up PiAPI Credits ($5/$10)</a>
     <div style="font-size:13px;color:#ccc">Opens PiAPI's billing page — pay with PayPal or debit card.</div>
   </div>
 
-  <!-- 하단 View Switching 3대 버튼 -->
-  <div style="background:#1b0720;border:2px solid var(--em);border-radius:14px;padding:10px;margin-top:51px">
-    <button onclick="openNkpstChat()" style="width:100%;padding:11px 14px;border-radius:10px;border:2px solid #f29eff;background:linear-gradient(145deg,#cb00fa,#7c0099);color:#FFF;font-family:'Orbitron',sans-serif;font-size:14px;font-weight:900;cursor:pointer;text-align:left">💎 Ecstasy Chat</button>
+      <!-- 하단 View Switching 3대 버튼 (동서남북 1/16" 확장 & 3D Bevel & Emboss) -->
+  <div style="background:#1b0720;border:2px solid var(--em);border-radius:14px;padding:7px;margin-top:51px">
+    <button onclick="openNkpstChat()" style="width:100%;padding:18px 20px;border-radius:11px;border:2px solid #f7b8ff;background:linear-gradient(145deg,#d926ff,#72008f);color:#FFF;font-family:'Orbitron',sans-serif;font-size:15px;font-weight:900;cursor:pointer;text-align:left;box-shadow:inset 0 2.5px 4px rgba(255,255,255,0.65),inset 0 -3.5px 5px rgba(20,0,30,0.65),0 5px 14px rgba(203,0,250,0.45)">💎 Ecstasy Chat</button>
   </div>
-  <div style="background:#1b0720;border:2px solid var(--em);border-radius:14px;padding:10px;margin-top:14px">
-    <button onclick="openKGridCinema()" style="width:100%;padding:11px 14px;border-radius:10px;border:2px solid #f29eff;background:linear-gradient(145deg,#ff66c4,#cb00fa);color:#FFF;font-family:'Orbitron',sans-serif;font-size:14px;font-weight:900;cursor:pointer;text-align:left">🎬 K Grid Cinema Jr.</button>
+  <div style="background:#1b0720;border:2px solid var(--em);border-radius:14px;padding:7px;margin-top:14px">
+    <button onclick="openKGridCinema()" style="width:100%;padding:18px 20px;border-radius:11px;border:2px solid #ffc2e8;background:linear-gradient(145deg,#ff77cc,#b800e6);color:#FFF;font-family:'Orbitron',sans-serif;font-size:15px;font-weight:900;cursor:pointer;text-align:left;box-shadow:inset 0 2.5px 4px rgba(255,255,255,0.7),inset 0 -3.5px 5px rgba(35,0,45,0.6),0 5px 14px rgba(255,102,196,0.45)">🎬 K Grid Cinema Jr.</button>
   </div>
-  <div style="background:#1b0720;border:2px solid var(--em);border-radius:14px;padding:10px;margin-top:14px">
-    <button onclick="returnMainStudio(true)" style="width:100%;padding:11px 14px;border-radius:10px;border:2px solid #9efcf5;background:linear-gradient(145deg,#21C8D1,#008e96);color:#000;font-family:'Orbitron',sans-serif;font-size:14px;font-weight:900;cursor:pointer;text-align:left">🎵 Main Studio (메인 화면)</button>
+  <div style="background:#1b0720;border:2px solid var(--em);border-radius:14px;padding:7px;margin-top:14px">
+    <button onclick="returnMainStudio(true)" style="width:100%;padding:18px 20px;border-radius:11px;border:2px solid #b8fff9;background:linear-gradient(145deg,#38fff0,#00b8ac);color:#000;font-family:'Orbitron',sans-serif;font-size:15px;font-weight:900;cursor:pointer;text-align:left;box-shadow:inset 0 2.5px 4px rgba(255,255,255,0.85),inset 0 -3.5px 5px rgba(0,45,42,0.55),0 5px 14px rgba(0,229,214,0.45)">🎵 Main Studio (메인 화면)</button>
   </div>
+
 </aside>
 
 <div class="w">
@@ -389,8 +391,8 @@ textarea::-webkit-scrollbar-thumb,.em-scroll::-webkit-scrollbar-thumb,.drawer::-
 <!-- === END HTML PART 2/2 (100% COMPLETE) === -->
 
 <script>
-  /* =====================================================================
-  [NKPST] ECSTASY JR. & K GRID CINEMA JR. — UNIFIED CLEAN MASTER JS (1/2)
+  /* =====================================================================   
+  [NKPST] ECSTASY JR. & K GRID CINEMA JR. — UNIFIED CLEAN MASTER JS (1/2)  
   ⓒ & ⓟ 2026–Present SAEBYUK | NKPST Proprietary Color & Sound Architecture
 ===================================================================== */
 const gFont = document.createElement("link");
@@ -445,7 +447,7 @@ function triggerCatharsis(btnEl, statusEl, statusText) {
   }
   if (statusEl && statusText) {
     statusEl.textContent = statusText;
-    statusEl.style.color = "#FFD6E4";
+    statusEl.style.color = "#E6FFF9";
   }
 }
 
@@ -482,7 +484,7 @@ window.verifyPiKey = () => {
 };
 
 (() => {
-  const applySub = (id, msg) => { const el = document.getElementById(id); if (el) { el.textContent = msg; el.style.color = "#FFD6E4"; } };
+  const applySub = (id, msg) => { const el = document.getElementById(id); if (el) { el.textContent = msg; el.style.color = "#E6FFF9"; } };
   if (localStorage.getItem(GOOGLE_KEY)) { document.getElementById("googleKeyInput").value = localStorage.getItem(GOOGLE_KEY); applySub("googleStatusMsg", "✅ Google Direct Connected (gemini-3.5-flash-lite)"); }
   else applySub("googleStatusMsg", "Google Direct Ready (gemini-3.5-flash-lite)");
   if (localStorage.getItem(OR_KEY)) { document.getElementById("orKeyInput").value = localStorage.getItem(OR_KEY); applySub("orStatusMsg", "✅ OpenRouter Connected"); }
