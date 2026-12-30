@@ -1,5 +1,5 @@
 <style>
-  /* =====================================================================
+  /* =====================================================================   
   [NKPST] ECSTASY JR. & K GRID CINEMA JR. — UNIFIED CLEAN MASTER CSS
   ⓒ & ⓟ 2026–Present SAEBYUK | NKPST Proprietary Color & Sound Architecture
 ===================================================================== */  
@@ -109,47 +109,48 @@ textarea::-webkit-scrollbar-thumb,.em-scroll::-webkit-scrollbar-thumb,.drawer::-
   [NKPST] ECSTASY JR. & K GRID CINEMA JR. — UNIFIED CLEAN MASTER HTML (1/2)      
   ⓒ & ⓟ 2026–Present SAEBYUK | NKPST Proprietary Color & Sound Architecture    
 ===================================================================== -->     
-<div id="drawerBg" class="drawer-bg" onclick="toggleDrawer(false)"></div>      
+<div id="drawerBg" class="drawer-bg" onclick="toggleDrawer(false)"></div>       
 <aside id="piDrawer" class="drawer">
   <div class="sh" style="margin-bottom:18px">
     <span style="font-size:20px;font-weight:900;color:var(--em);font-family:'Orbitron',sans-serif">Settings &amp; Keys</span>
     <button class="btn" onclick="toggleDrawer(false)">✕</button>
   </div>
 
-  <!-- 0) Google AI Studio API Key (0원 초고속 직통) -->  
+  <!-- 0) Google AI Studio API Key (0원 초고속 직통) -->
   <label style="display:block;margin-bottom:5px;color:var(--em);font-size:15px">0. Google AI Studio API Key</label>
   <div style="display:flex;gap:6px;margin-bottom:6px">
-    <input type="password" id="googleKeyInput" placeholder="AQ.Ab... 또는 AIzaSy..." style="flex:1"/>
-    <button class="btn" onclick="toggleVis('googleKeyInput')">Show</button>
-    <button id="saveGoogleBtn" class="btn" onclick="saveOtherKeys('google')">Save</button>
+    <input type="password" id="googleKeyInput" placeholder="AQ.Ab... 또는 AIzaSy..." style="flex:1;min-width:0"/>
+    <button class="btn" style="width:70px;padding-left:0;padding-right:0;text-align:center;flex-shrink:0" onclick="toggleVis('googleKeyInput')">Show</button>
+    <button id="saveGoogleBtn" class="btn" style="width:78px;padding-left:0;padding-right:0;letter-spacing:1.4px;text-align:center;flex-shrink:0" onclick="saveOtherKeys('google')">Save</button>
   </div>
-    <div id="googleStatusMsg" style="font-size:13px;color:#E6FFF9;margin-bottom:34px;font-weight:800">Google Direct Ready (gemini-3.5-flash-lite)</div>
+  <div id="googleStatusMsg" style="font-size:13px;color:#E6FFF9;margin-bottom:34px;font-weight:800">Google Direct Ready (gemini-3.5-flash-lite)</div>
 
   <!-- 1) OpenRouter API Key (Backup) -->
   <label style="display:block;margin-bottom:5px;color:var(--em);font-size:15px">1. OpenRouter API Key (Backup)</label>
   <div style="display:flex;gap:6px;margin-bottom:6px">
-    <input type="password" id="orKeyInput" placeholder="sk-or-v1-..." style="flex:1"/>
-    <button class="btn" onclick="toggleVis('orKeyInput')">Show</button>
-    <button id="saveOrBtn" class="btn" onclick="saveOtherKeys('or')">Save</button>
+    <input type="password" id="orKeyInput" placeholder="sk-or-v1-..." style="flex:1;min-width:0"/>
+    <button class="btn" style="width:70px;padding-left:0;padding-right:0;text-align:center;flex-shrink:0" onclick="toggleVis('orKeyInput')">Show</button>
+    <button id="saveOrBtn" class="btn" style="width:78px;padding-left:0;padding-right:0;letter-spacing:1.4px;text-align:center;flex-shrink:0" onclick="saveOtherKeys('or')">Save</button>
   </div>
   <div id="orStatusMsg" style="font-size:13px;color:#E6FFF9;margin-bottom:34px;font-weight:800">Backup Router Ready.</div>
 
   <!-- 2) Kakao Developers REST API Key -->
   <label style="display:block;margin-bottom:5px;color:var(--em);font-size:15px">2. Kakao Developers REST API Key</label>
   <div style="display:flex;gap:6px;margin-bottom:6px">
-    <input type="password" id="kakaoKeyInput" placeholder="Kakao REST API Key..." style="flex:1"/>
-    <button class="btn" onclick="toggleVis('kakaoKeyInput')">Show</button>
-    <button id="saveKkBtn" class="btn" onclick="saveOtherKeys('kk')">Save</button>
+    <input type="password" id="kakaoKeyInput" placeholder="Kakao REST API Key..." style="flex:1;min-width:0"/>
+    <button class="btn" style="width:70px;padding-left:0;padding-right:0;text-align:center;flex-shrink:0" onclick="toggleVis('kakaoKeyInput')">Show</button>
+    <button id="saveKkBtn" class="btn" style="width:78px;padding-left:0;padding-right:0;letter-spacing:1.4px;text-align:center;flex-shrink:0" onclick="saveOtherKeys('kk')">Save</button>
   </div>
   <div id="kakaoStatusMsg" style="font-size:13px;color:#E6FFF9;margin-bottom:34px;font-weight:800">Kakao TV Bridge Ready.</div>
 
   <!-- 3) PiAPI Key + 연결된 2개 박스 -->
   <label style="display:block;margin-bottom:5px;color:var(--em);font-size:15px">3. PiAPI Key</label>
-  <div class="rw" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px">
-    <input type="password" id="piKeyInput" placeholder="Paste PiAPI Key..." style="flex:1"/>
-    <button class="btn" onclick="toggleKeyVis()">Show</button>
-    <button class="btn" onclick="verifyPiKey()">Access</button>
+  <div class="rw" style="display:flex;gap:6px;margin-bottom:8px">
+    <input type="password" id="piKeyInput" placeholder="Paste PiAPI Key..." style="flex:1;min-width:0"/>
+    <button class="btn" style="width:70px;padding-left:0;padding-right:0;text-align:center;flex-shrink:0" onclick="toggleKeyVis()">Show</button>
+    <button class="btn" style="width:78px;padding-left:0;padding-right:0;letter-spacing:-0.6px;text-align:center;flex-shrink:0" onclick="verifyPiKey()">Access</button>
   </div>
+
   <div id="piStatusMsg" style="font-size:13px;color:#E6FFF9;margin-bottom:10px;font-weight:800">Ready to connect.</div>
 
   <div style="background:#1b0720;border:2px solid var(--em);border-radius:14px;padding:12px;margin-top:14px">
