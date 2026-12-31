@@ -1,13 +1,17 @@
 <style>
-/* =====================================================================
+  /* =====================================================================
   [NKPST] ECSTASY JR. & K GRID CINEMA JR. — UNIFIED CLEAN MASTER CSS
   ⓒ & ⓟ 2026–Present SAEBYUK | NKPST Proprietary Color & Sound Architecture   
 ===================================================================== */       
 :root{--bg:#000000;--pink:#AE7394;--em:#00E5D6;--box:#260B2C;--bd:rgba(0,229,214,0.85);--mag:#CB00FA}
 *{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:#FFF;font-family:"Segoe UI","Malgun Gothic",Arial,sans-serif;font-size:18px;font-weight:700;overflow-y:auto;scrollbar-width:none;-ms-overflow-style:none}
-html::-webkit-scrollbar,body::-webkit-scrollbar{display:none}
-body.chat-open{overflow:hidden}
+html{overflow-y:scroll;scrollbar-width:thin;scrollbar-color:#00E5D6 #15051a}
+body{margin:0;background:var(--bg);color:#FFF;font-family:"Segoe UI","Malgun Gothic",Arial,sans-serif;font-size:18px;font-weight:700;overflow:visible}
+html::-webkit-scrollbar{width:14px}
+html::-webkit-scrollbar-track{background:#15051a;border-left:1.5px solid #00E5D6}
+html::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#29f5e7,#00b8ac);border-radius:8px;border:2px solid #15051a}
+
+html.chat-open,body.chat-open{overflow:hidden !important}
 .w{max-width:1480px;margin:0 auto;padding:18px 28px 48px}
 .btn{background:linear-gradient(145deg,#29f5e7,#00b8ac);color:#000 !important;border:2px solid #9efcf5;border-radius:12px;padding:7px 14px;font-size:14px;font-weight:900;cursor:pointer;box-shadow:inset 0 2px 3px rgba(255,255,255,.7),0 4px 12px rgba(0,229,214,.38);transition:all .2s ease}
 .btn:active{transform:translateY(1px)}
@@ -17,7 +21,7 @@ header{display:flex;justify-content:space-between;align-items:center;gap:16px;fl
 .h-left{display:flex;align-items:stretch;gap:14px;margin-left:10px}
 .ham-btn{background:linear-gradient(145deg,#29f5e7,#00b8ac);color:#000 !important;border:2px solid #9efcf5;border-radius:12px;width:54px;font-size:26px;font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center;transform:translateY(1.5px)}
 .title-stack{display:inline-flex;flex-direction:column;justify-content:center}
-h1{margin:0;font-family:'Orbitron',sans-serif;font-size:29px;font-weight:900;letter-spacing:0.36px;line-height:1.15;color:var(--em);text-shadow:0 0 12px rgba(0,229,214,.45)}
+h1{margin:0;font-family:'Orbitron',sans-serif;font-size:29px;font-weight:900;letter-spacing:0.36px;line-height:1.15;color:var(--em);text-shadow:0 0 12px rgba(0,229,214,.45)}     
 .title-sub{margin-top:4px;font-family:'Calibri','Segoe UI',sans-serif;font-size:16px;font-weight:800;letter-spacing:2.36px;color:var(--em);text-shadow:0 0 8px rgba(0,229,214,.35)}
 .storage-mini{background:var(--box);border:2px solid var(--em);border-radius:12px;padding:8px 14px;min-width:340px;margin-right:13px;color:#FFF}
 .s-bar-bg{width:100%;height:9px;background:#120416;border:1px solid var(--em);border-radius:999px;overflow:hidden;margin:5px 0}
@@ -70,25 +74,29 @@ textarea::-webkit-scrollbar-thumb,.em-scroll::-webkit-scrollbar-thumb,.drawer::-
 .drawer.open{transform:translateX(0)}
 #chantStudioBox label,.pink-pop label{display:block;font-family:'Orbitron',sans-serif;font-size:15.5px;font-weight:900;color:#00E5D6 !important;text-shadow:0 0 8px rgba(0,229,214,.55);margin:10px 0 4px 6px}
 
-/* 카타르시스 발광 & Fullscreen Chat & K Grid Cinema Jr. */
+/* 카타르시스 발광 & Fullscreen Chat & K Grid Cinema Jr. */      
 @keyframes nkpstGlowBurst{0%{box-shadow:0 0 8px #00E5D6;transform:scale(1)}40%{box-shadow:0 0 38px #00E5D6,0 0 65px #CB00FA,inset 0 0 18px #FFF;transform:scale(1.04);filter:brightness(1.35)}100%{box-shadow:0 0 18px #00E5D6;transform:scale(1);filter:brightness(1)}}
 .catharsis-glow{animation:nkpstGlowBurst 1.1s ease-out !important;border-color:#FFFFFF !important}
 .fs-view{position:fixed;inset:0;background:#000000;z-index:9999;display:none;flex-direction:column}
-.chat-hd{display:flex;align-items:center;gap:12px;padding:10px 22px 8px;background:#000000;border-bottom:none;flex-wrap:wrap}
+.chat-hd{position:fixed;top:0;left:0;right:14px;z-index:20;display:flex;align-items:center;gap:12px;padding:10px 14px 8px 22px;background:rgba(0,0,0,.92);border-bottom:none;flex-wrap:wrap}
 .chat-title{font-family:'Orbitron',sans-serif;font-size:31px;font-weight:900;color:#00E5D6;letter-spacing:0.8px;text-shadow:0 0 14px rgba(0,229,214,.55)}
 .chat-sub{font-size:14px;color:#00E5D6;margin-left:2px}
-.chat-tools{display:flex;gap:8px;margin-left:auto;flex-wrap:wrap}
+.chat-tools{display:flex;gap:8px;margin-left:auto;margin-right:2.6px;flex-wrap:wrap}
+
 .c-btn-pink{background:linear-gradient(145deg,#cb00fa,#8c00ad);color:#FFF;border:2px solid #f29eff;border-radius:10px;padding:6px 11px;font-size:13px;font-weight:900;cursor:pointer}
 .c-btn-cyan{background:linear-gradient(145deg,#29f5e7,#00b8ac) !important;color:#000000 !important;border:2px solid #9efcf5 !important;border-radius:10px !important;padding:6px 11px;font-size:13px;font-weight:900 !important;cursor:pointer;box-shadow:inset 0 2px 3px rgba(255,255,255,.75),0 4px 12px rgba(0,229,214,.4)}
 .c-btn-dark{background:#15051a;color:#00E5D6;border:1.5px solid #00E5D6;border-radius:10px;padding:6px 11px;font-size:13px;font-weight:700;cursor:pointer}
-.feed-box{flex:1;overflow-y:auto;padding:46px 5% 14px 5%;display:flex;flex-direction:column;gap:14px;scrollbar-width:none;-ms-overflow-style:none}
-.feed-box::-webkit-scrollbar{display:none}
+.feed-box{position:fixed;inset:0;overflow-y:scroll;padding:96px 5% 88px 5%;display:flex;flex-direction:column;gap:14px;scrollbar-width:thin;scrollbar-color:#00E5D6 #15051a}
+.feed-box::-webkit-scrollbar{width:14px}
+.feed-box::-webkit-scrollbar-track{background:#15051a;border-left:1.5px solid #00E5D6}
+.feed-box::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#29f5e7,#00b8ac);border-radius:8px;border:2px solid #15051a}
+
 .msg-user{position:relative;align-self:center;width:74%;max-width:1060px;margin-left:auto;margin-right:auto;transform:translateX(0px);padding:12px 36px 10px 14px;border-radius:11px;background:#AE7394;color:#000;border:2px solid #FFF;font-size:16pt;line-height:1.45;font-weight:700;white-space:pre-wrap}
 
 .msg-ai{align-self:center;width:82%;max-width:1180px;margin-left:auto;margin-right:auto;transform:translateX(0px);padding:8px 18px;margin-top:4px;margin-bottom:4px;background:transparent;border:none;color:#FFF;font-size:18pt;line-height:1.55;font-weight:400;white-space:pre-wrap}
 
-.pink-tog{position:absolute;top:4px;right:8px;background:rgba(0,0,0,.25);color:#000;border:1px solid #000;border-radius:6px;padding:0 6px;font-size:12px;font-weight:900;cursor:pointer;line-height:1.4}
-.chat-ft{width:82%;max-width:1180px;margin:4px auto 10px auto;transform:translateX(0px);padding:4px 6px 4px 14px;background:#260B2C;border:2px solid #00E5D6;border-radius:14px;box-shadow:0 0 14px rgba(0,229,214,.4);display:flex;align-items:center;gap:8px}
+.pink-tog{position:absolute;top:4px;right:8px;background:rgba(0,0,0,.25);color:#000;border:1px solid #000;border-radius:6px;padding:0 6px;font-size:12px;font-weight:900;cursor:pointer;line-height:1.4}     
+.chat-ft{position:fixed;bottom:10px;left:0;right:14px;z-index:20;width:82%;max-width:1180px;margin:0 auto;transform:translateX(0px);padding:4px 6px 4px 14px;background:#260B2C;border:2px solid #00E5D6;border-radius:14px;box-shadow:0 0 14px rgba(0,229,214,.4);display:flex;align-items:center;gap:8px}
   
 .chat-inp{flex:1;height:36px;border:none !important;outline:none;background:transparent !important;color:#FFF;font-size:16px;padding:6px 4px;resize:none;overflow:hidden}
 .chat-send{width:96px;min-width:96px;height:40px;background:linear-gradient(145deg,#29f5e7,#00b8ac) !important;color:#000000 !important;border:2px solid #9efcf5 !important;border-radius:10px !important;font-family:'Orbitron',sans-serif;font-size:14px;font-weight:900 !important;cursor:pointer;box-shadow:inset 0 2px 3px rgba(255,255,255,.75),0 4px 12px rgba(0,229,214,.4);display:flex;align-items:center;justify-content:center;flex-shrink:0}
@@ -395,10 +403,10 @@ textarea::-webkit-scrollbar-thumb,.em-scroll::-webkit-scrollbar-thumb,.drawer::-
 <!-- === END HTML PART 2/2 (100% COMPLETE) === -->
 
 <script>
-/* =====================================================================   
+  /* =====================================================================   
   [NKPST] ECSTASY JR. & K GRID CINEMA JR. — UNIFIED CLEAN MASTER JS (1/2)  
   ⓒ & ⓟ 2026–Present SAEBYUK | NKPST Proprietary Color & Sound Architecture
-===================================================================== */  
+===================================================================== */   
 const gFont = document.createElement("link");
 gFont.rel = "stylesheet";
 gFont.href = "https://" + ["fonts", "googleapis", "com"].join(".") + "/css2?family=Orbitron:wght@600;700;900&family=Montserrat:wght@700;800;900&display=swap";
@@ -704,8 +712,8 @@ function renderAllChatFeeds() {
 }
 window.togglePinkMsg = (id, btn) => { const el = document.getElementById(id); if (!el) return; const c = el.style.maxHeight === "36px"; el.style.maxHeight = c ? "none" : "36px"; el.style.overflow = c ? "visible" : "hidden"; btn.textContent = c ? "∨" : "∧"; };
 
-window.openNkpstChat = () => { toggleDrawer(false); document.body.classList.add("chat-open"); document.getElementById("kGridCinemaView").style.display = "none"; document.getElementById("nkpstChatStudio").style.display = "flex"; renderAllChatFeeds(); };
-window.openKGridCinema = () => { toggleDrawer(false); document.body.classList.add("chat-open"); document.getElementById("nkpstChatStudio").style.display = "none"; document.getElementById("kGridCinemaView").style.display = "flex"; renderAllChatFeeds(); };
+window.openNkpstChat = () => { toggleDrawer(false); document.documentElement.classList.add("chat-open"); document.body.classList.add("chat-open"); document.getElementById("kGridCinemaView").style.display = "none"; document.getElementById("nkpstChatStudio").style.display = "flex"; renderAllChatFeeds(); };
+window.openKGridCinema = () => { toggleDrawer(false); document.documentElement.classList.add("chat-open"); document.body.classList.add("chat-open"); document.getElementById("nkpstChatStudio").style.display = "none"; document.getElementById("kGridCinemaView").style.display = "flex"; renderAllChatFeeds(); };
 window.returnMainStudio = pure => {
   if (!pure) {
     const lastAi = [...vaultData.hist].reverse().find(m => m.role === "assistant");
@@ -715,6 +723,7 @@ window.returnMainStudio = pure => {
   }
   document.getElementById("nkpstChatStudio").style.display = "none";
   document.getElementById("kGridCinemaView").style.display = "none";
+  document.documentElement.classList.remove("chat-open");
   document.body.classList.remove("chat-open");
 };
 
@@ -962,3 +971,4 @@ window.addEventListener("dragover", e => e.preventDefault());
 window.addEventListener("drop", e => e.preventDefault());
 /* === END MASTER JS (100% COMPLETE) === */
 </script>
+
